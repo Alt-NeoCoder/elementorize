@@ -1,0 +1,11 @@
+{
+  "name": "elementorize-qa",
+  "private": true,
+  "type": "module",
+  "description": "Headless Chrome checks for elementorize builds: layout sweep, prototype vs Elementor comparison, CSS bundle equivalence, Lighthouse medians.",
+  "dependencies": {
+    "chrome-launcher": "^1.1.2",
+    "lighthouse": "^13.6.0",
+    "puppeteer-core": "^24.0.0"
+  }
+}

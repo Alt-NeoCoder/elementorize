@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elementorize: references in, Elementor out</title>
+<meta name="description" content="A Claude Skill for WordPress freelancers: designs an original site from references, gets it approved, rebuilds it in native Elementor, and stops at every gate until you say yes.">
+<meta name="theme-color" content="#1f3cff">
+<meta property="og:title" content="Elementorize: references in, Elementor out">
+<meta property="og:description" content="Five stages. Five gates. Nothing ships without your yes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Big+Shoulders+Display:wght@700;900&family=JetBrains+Mono:wght@500&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{--cob:#1f3cff;--red:#ff2e1f;--ink:#0d0d0d;--cream:#f4ecd9;--yel:#ffd400;--d:'Big Shoulders Display',Archivo,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--ink) var(--cream)}
+body{margin:0;background:var(--cob);color:var(--cream);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;caret-color:var(--red)}
+::selection{background:var(--yel);color:var(--ink)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+h1,h2,h3{font-family:var(--d);font-weight:900;text-transform:uppercase;line-height:.86;margin:0;letter-spacing:-.005em;text-wrap:balance}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+/* punk layer: xerox grain, ransom letters, torn paper, tape, marker scrawl */
+body:after{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.16;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(13,13,13,.28) 1.4px,transparent 1.6px) 0 0/11px 11px;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 75%);mask:linear-gradient(115deg,transparent 35%,#000 75%)}
+.rn{display:inline-block;padding:.06em .14em .02em;margin:0 .04em .08em 0;filter:url(#rough);transform:rotate(var(--t,0deg))}
+.rn.a{background:var(--ink);color:var(--cream)}.rn.b{background:var(--yel);color:var(--ink)}.rn.c{background:var(--red);color:var(--ink)}.rn.d{background:var(--cream);color:var(--ink)}
+.tear{display:block;width:100%;height:34px;margin-bottom:-2px;position:relative;z-index:2}
+.scrawl{font:400 clamp(20px,1.8vw,26px)/1.1 'Permanent Marker',cursive;color:var(--yel);transform:rotate(-5deg);display:inline-flex;align-items:center;gap:8px}
+.scrawl svg{width:64px;height:44px;flex:none}
+.mq{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;border-block:3px solid var(--ink);position:relative;z-index:3}
+.mq.red{background:var(--red);color:var(--ink);transform:rotate(-1.6deg) scale(1.03);margin:-14px 0}
+.mq div{display:inline-flex;align-items:center;gap:22px;padding:10px 0;font:900 clamp(20px,2.4vw,30px)/1 var(--d);text-transform:uppercase;animation:mq 28s linear infinite}
+.mq.red div{animation-direction:reverse}
+.mq svg{width:.8em;height:.8em;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hero{position:relative;overflow:hidden;padding:clamp(22px,3vw,40px) 0 clamp(28px,4vw,56px)}
+.bgt{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-around;font:900 clamp(90px,15vw,230px)/.8 var(--d);text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(244,236,217,.16);white-space:nowrap}
+.bgt span{animation:drift 70s linear infinite alternate}.bgt span:nth-child(2n){animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-35%)}}
+.top{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+h1{font-size:clamp(54px,8.4vw,132px);color:var(--cream)}
+h1 em{font-style:normal;color:var(--yel)}
+.lede{max-width:44ch;margin:18px 0 22px;font-size:clamp(17px,1.4vw,20px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:3px solid var(--ink);border-radius:999px;background:var(--cream);color:var(--ink);font:900 22px/1 var(--d);text-transform:uppercase;text-decoration:none;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .15s cubic-bezier(.23,1,.32,1),box-shadow .15s cubic-bezier(.23,1,.32,1)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn svg{width:18px;height:18px}
+.count{text-align:right;font-family:var(--d);text-transform:uppercase;line-height:.8}
+.count b{font-size:clamp(80px,10vw,150px);font-weight:900;color:var(--yel);font-variant-numeric:tabular-nums}
+.count span{font-size:clamp(40px,5vw,72px);font-weight:900}
+.count small{display:block;font:700 15px/1.2 Archivo,sans-serif;text-transform:none;margin-top:8px}
+.scene{position:relative;height:clamp(320px,42vh,470px);margin-top:-10px;overflow:hidden}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-y}
+.tag{position:absolute;left:0;top:0;border:3px solid var(--ink);border-radius:999px;background:var(--cream);color:var(--ink);font:900 17px/1 var(--d);text-transform:uppercase;padding:7px 13px 6px;min-height:40px;cursor:pointer;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+.tag b{color:var(--red);margin-right:5px}
+.tag i{font-style:normal}
+.tag[aria-pressed=true]{background:var(--yel)}
+.gtag{position:absolute;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--yel);font:700 11px/1 var(--m);text-transform:uppercase;letter-spacing:.04em;padding:5px 7px;white-space:nowrap;border:2px solid var(--yel);box-shadow:2px 2px 0 var(--red);transition:opacity .2s}
+.gtag b{color:var(--cream);margin-right:4px}
+.gtag.done{opacity:.45;text-decoration:line-through}
+.bub{position:absolute;left:0;top:0;max-width:240px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:9px 13px;font:700 15px/1.3 Archivo,sans-serif;pointer-events:none;opacity:0;transition:opacity .2s;box-shadow:4px 4px 0 var(--ink)}
+.bub:after{content:"";position:absolute;left:24px;bottom:-11px;width:16px;height:16px;background:var(--cream);border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.deck{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:10px}
+.win{position:relative;background:var(--red);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-.6deg)}
+.win>.bar{border-radius:10px 10px 0 0}
+.win:before,.win:after,.term:before{content:"";position:absolute;top:-14px;width:110px;height:30px;background:rgba(244,236,217,.82);box-shadow:0 1px 2px rgba(0,0,0,.25);z-index:2;filter:url(#rough)}
+.win:before{left:-18px;transform:rotate(-14deg)}.win:after{right:-16px;transform:rotate(11deg)}
+.bar{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);padding:9px 14px;font:500 14px/1 var(--m);overflow-wrap:anywhere}
+.dots{display:flex;gap:6px;flex:none}.dots i{width:12px;height:12px;border-radius:50%;background:var(--cream)}.dots i:nth-child(2){background:var(--yel)}.dots i:nth-child(3){background:var(--red)}
+.wb{padding:clamp(18px,2.4vw,28px)}
+.wb h3{font-size:clamp(38px,4vw,60px)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.cols h4{margin:0 0 6px;font:900 20px/1 var(--d);text-transform:uppercase}
+.cols ul{margin:0;padding-left:18px;font-size:16px}.cols li{margin-bottom:5px}
+.gl{margin-top:18px;background:var(--ink);color:var(--cream);border-radius:10px;padding:12px 14px;font-size:16px}
+.gl b{color:var(--yel)}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.files code{font:500 13px/1.3 var(--m);background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:4px 8px;overflow-wrap:anywhere}
+.ctl{display:grid;gap:14px}
+.yes{width:100%;min-height:110px;border:4px solid var(--ink);border-radius:20px;background:var(--yel);color:var(--ink);font:900 clamp(48px,5vw,72px)/.9 var(--d);text-transform:uppercase;cursor:pointer;box-shadow:8px 8px 0 var(--ink);transition:transform .15s cubic-bezier(.23,1,.32,1),box-shadow .15s cubic-bezier(.23,1,.32,1),opacity .2s}
+.yes:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--ink)}
+.yes:active:not(:disabled){transform:translate(4px,4px);box-shadow:3px 3px 0 var(--ink)}
+.yes:disabled{background:var(--cream);opacity:.55;cursor:default;box-shadow:4px 4px 0 var(--ink)}
+.yes.on{animation:pulse .9s cubic-bezier(.23,1,.32,1) infinite alternate}
+@keyframes pulse{to{transform:scale(1.03) rotate(-1deg)}}
+.hint{margin:0;font-size:15px;min-height:3.1em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sm{min-height:44px;padding:0 16px;border:3px solid var(--ink);border-radius:999px;background:var(--cob);color:var(--cream);font:900 18px/1 var(--d);text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.sm:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;min-height:44px}
+.sw input{appearance:none;width:52px;height:30px;border:3px solid var(--ink);border-radius:999px;background:var(--cream);position:relative;cursor:pointer;margin:0;flex:none}
+.sw input:before{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:transform .18s cubic-bezier(.23,1,.32,1)}
+.sw input:checked{background:var(--yel)}.sw input:checked:before{transform:translateX(22px)}
+.band{padding:clamp(56px,8vw,120px) 0;position:relative}
+.band h2{font-size:clamp(52px,8vw,124px);margin-bottom:clamp(24px,3vw,44px)}
+.gates{background:var(--red);color:var(--ink)}
+.stk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.stk li{background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:16px 16px 20px;box-shadow:6px 6px 0 var(--ink);transform:rotate(var(--r));transition:transform .25s cubic-bezier(.23,1,.32,1)}
+.stk li:hover{transform:rotate(0) translateY(-6px)}
+.art{position:relative;aspect-ratio:1;border:3px solid var(--ink);border-radius:14px;background:var(--yel);display:grid;place-items:center;overflow:hidden;margin-bottom:14px}
+.art span{font:900 clamp(90px,9vw,140px)/.8 var(--d);color:var(--ink)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stk b{display:block;font:900 28px/.95 var(--d);text-transform:uppercase;margin-bottom:8px}
+.stk p{margin:0;font-size:16px}
+.stk em{display:block;font-style:normal;font:500 13px/1.3 var(--m);margin-top:10px}
+.inst{background:var(--ink)}
+.inst .two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.inst .two>div:first-child{display:grid;gap:clamp(28px,3.5vw,44px)}
+.inst h2{margin:0}
+.term{position:relative;background:var(--cream);color:var(--ink);border:3px solid var(--cream);border-radius:14px;box-shadow:8px 8px 0 var(--red);transform:rotate(.8deg)}
+.term:before{left:42%;transform:rotate(-4deg)}
+.term .bar{background:#262626;border-radius:10px 10px 0 0}
+.blokc{display:grid;place-items:center}
+.blokw{display:block;width:min(420px,100%);height:auto;transform:rotate(6deg);filter:drop-shadow(8px 8px 0 var(--red))}
+.term pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font:500 clamp(14px,1.3vw,17px)/1.6 var(--m)}
+.term pre span{color:#b3140a}
+.term .row{padding:0 20px 20px}
+.term pre #dest{color:inherit}
+.ags{display:flex;gap:6px;margin-left:auto}
+.ag{font:700 12px/1 var(--m);text-transform:uppercase;color:var(--cream);background:transparent;border:2px solid var(--cream);border-radius:999px;padding:5px 10px;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+.ag:active{transform:scale(.96)}
+.ag[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--ink)}
+.agn{margin:0;padding:0 20px 18px;font-size:15px;line-height:1.5}
+.agn code{font:500 13px/1.4 var(--m)}
+.ok{font-weight:700}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;font-size:18px;line-height:1.5}
+.steps li:before{counter-increment:s;content:counter(s);font:900 54px/.8 var(--d);color:var(--yel);text-align:center;padding-top:2px}
+.steps code,.out code{font:500 14px/1.4 var(--m);overflow-wrap:anywhere}
+.out{background:var(--cream);color:var(--ink)}
+.out ul{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.out li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:3px solid var(--ink);align-items:baseline}
+.out li b{font:900 clamp(30px,3.4vw,52px)/.9 var(--d);text-transform:uppercase}
+footer{background:var(--ink);color:var(--cream);font-size:15px}
+footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(max-width:1000px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}.deck,.inst .two{grid-template-columns:minmax(0,1fr)}.blokc{order:-1}.blokw{width:min(240px,62%)}}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.count{text-align:left}.cols{grid-template-columns:minmax(0,1fr)}.stk{grid-template-columns:minmax(0,1fr)}.out li{grid-template-columns:minmax(0,1fr);gap:6px}.tag i,.gtag i{display:none}.yes{min-height:88px}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+<div class="mq" data-impeccable-ignore="marquee" aria-hidden="true"><div id="mq1"></div></div>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+ <div class="bgt" data-impeccable-ignore="marquee" aria-hidden="true"><span>Mockup is law · Native first · Mockup is law</span><span>No Pro files · Say yes · No Pro files</span><span>Elementorize it · Elementorize it</span></div>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1 id="h1"><span class="rn a" style="--t:-2deg">References</span> <span class="rn b" style="--t:3deg">in.</span><br><span class="rn c" style="--t:1.5deg">Elementor</span> <span class="rn d" style="--t:-3deg">out.</span></h1>
+    <p class="lede">Feed it sites you love and your client's words. It rips out an original design, makes you sign the mockup, rebuilds it in native Elementor, and slams the brakes at every gate until you say yes. A Claude Skill for WordPress freelancers.</p>
+    <a class="btn" href="#install">Get the install line <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></a>
+   </div>
+   <div class="count" aria-live="polite"><b id="cnt">0</b><span>/4</span><small>gates smashed this run</small></div>
+  </div>
+  <div class="scene" id="scene"><canvas id="cv" role="img" aria-label="Blok, a red cartoon dinosaur, runs a track through five stations: research, mockup, build, package and verify. Striped barriers block four approval gates, and he smashes each one with a baseball bat once you say yes."></canvas><div class="bub" id="bub"></div></div>
+  <div class="deck">
+   <article class="win" aria-live="polite"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span id="wt">references/stage-1-research.md</span></div><div class="wb" id="wb"></div></article>
+   <div class="ctl">
+    <span class="scrawl" aria-hidden="true"><svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c14 2 30 10 40 26M44 34l-1-13M44 34l-12-4"/></svg>smash this at every gate</span>
+    <button class="yes" id="yes" type="button" disabled>Yes! Smash it</button>
+    <p class="hint" id="hint">Blok's off. He stops dead at every barrier till you say yes.</p>
+    <label class="sw"><input type="checkbox" id="auto"> Auto-smash every gate (auto-approve)</label>
+    <div class="row"><button class="sm" id="prev" type="button">Previous stage</button><button class="sm" id="next" type="button">Next stage</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="mq red" data-impeccable-ignore="marquee" aria-hidden="true"><div id="mq2"></div></div>
+
+<section data-impeccable-ignore="cramped-padding" class="band gates" aria-labelledby="g2"><div class="wrap">
+ <h2 id="g2">Five gates.<br>No sneaky stuff.</h2>
+ <ol class="stk" id="stk"></ol>
+</div></section>
+
+<svg class="tear" data-from="#ff2e1f" data-to="#0d0d0d" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"></svg>
+<section data-impeccable-ignore="cramped-padding" class="band inst" id="install" aria-labelledby="i2"><div class="wrap two">
+ <div>
+  <h2 id="i2">One line.<br>You're in.</h2>
+  <div class="term"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ags" role="group" aria-label="Pick your agent"><button type="button" class="ag" aria-pressed="true" data-a="claude">Claude Code</button><button type="button" class="ag" aria-pressed="false" data-a="codex">Codex</button></span></div>
+   <pre><code id="cmd">git clone <span id="url">https://github.com/OWNER/elementorize</span> <span id="dest">~/.claude/skills/elementorize</span></code></pre>
+   <div class="row"><button class="btn" id="cp" type="button">Grab the line</button><span class="ok" id="cpok" role="status"></span></div>
+   <p class="agn" id="agn" hidden>Codex reads the same SKILL.md. Some versions look in <code>~/.agents/skills/</code> instead, so check yours, then restart Codex and call it with <code>$elementorize</code>.</p>
+  </div>
+  <ol class="steps">
+   <li><span>Run it. On Windows the folder is <code id="wdest" data-claude="%USERPROFILE%\.claude\skills\elementorize" data-codex="%USERPROFILE%\.codex\skills\elementorize">%USERPROFILE%\.claude\skills\elementorize</code>.</span></li>
+   <li><span>Grab the tools in <code>references/setup.md</code>: Python, Node with Chrome, a local WordPress with WP-CLI. No shortcuts.</span></li>
+   <li><span>Fire up <span id="agname">Claude Code</span> and say: "Design a site for my client from these three references and build it in Elementor."</span></li>
+  </ol>
+ </div>
+ <div class="blokc"><img class="blokw" src="assets/blok-win.webp" alt="Blok, the red Elementorize dinosaur, jumping with both fists in the air" width="700" height="859" loading="lazy"></div>
+</div></section>
+
+<svg class="tear" data-from="#0d0d0d" data-to="#f4ecd9" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"></svg>
+<section data-impeccable-ignore="cramped-padding" class="band out" aria-labelledby="o2"><div class="wrap">
+ <h2 id="o2">The loot.<br>All of it.</h2>
+ <ul>
+  <li><b>Approved mockup</b><span>Every page as clickable HTML, signed off at 1440, 1024, 768 and 390 before WordPress even opens.</span></li>
+  <li><b>Elementor kit ZIP</b><span>Native containers and widgets, global colours and fonts. Zero HTML blobs. <code>scripts/finalize_kit.py</code></span></li>
+  <li><b>One plugin ZIP</b><span>Only what native widgets can't do. Nothing else. <code>scripts/clone_plugin.py</code>, <code>package_plugin.py</code></span></li>
+  <li><b>Media ZIP</b><span>Optimised images with alt text, ready to drop in.</span></li>
+  <li><b>Proof it works</b><span>Clean-install report, screenshot diff and Lighthouse. Measured, never guessed. <code>scripts/qa/</code></span></li>
+ </ul>
+</div></section>
+</main>
+
+<svg class="tear" data-from="#f4ecd9" data-to="#0d0d0d" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"></svg>
+<footer><div class="wrap"><span>Elementorize is GPL-2.0-or-later. Lenis (MIT) and Host Grotesk (OFL) keep their own licences. Diagram built with three.js. Not affiliated with Elementor Ltd or WordPress. Built loud anyway.</span><a id="repo" href="https://github.com/">View the repository</a></div></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const star='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z" fill="currentColor"/></svg>';
+const mq=(id,w)=>{const h=w.map(x=>`<span>${esc(x)}</span>${star}`).join('');$(id).innerHTML=h+h+h+h};
+{let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;for(const t of document.querySelectorAll('.tear')){t.style.background=t.dataset.from;let d='M0 34 L0 '+(14+rnd()*10);for(let x=0;x<=1000;x+=14+rnd()*22)d+=` L${x.toFixed(0)} ${(4+rnd()*24).toFixed(0)}`;t.innerHTML=`<path d="${d} L1000 16 L1000 34Z" fill="${t.dataset.to}"/>`}
+ const cl=['a','b','c','d'];document.querySelectorAll('.band h2').forEach((h,j)=>{h.innerHTML=h.innerHTML.split('<br>').map(l=>l.trim().split(' ').map((w,i)=>`<span class="rn ${cl[(i+j+1)%4]}" style="--t:${((i*7+j*3)%7-3)*.8}deg">${w}</span>`).join(' ')).join('<br>')})}
+mq('mq1',['References in','Elementor out','Mockup is law','Native or bust','One plugin','Say yes']);
+mq('mq2',['Nothing ships without your yes','No Pro files. Ever.','No keys in the ZIP','Measured, not vibes']);
+
+const S=[
+ {n:'Research',t:'References + content',f0:'references/stage-1-research.md',
+  in:['Sites you\'re into, as URLs or screenshots','Your client\'s current site and every word on it','Logo, colours, photos'],
+  does:['Rips every page\'s copy, word for word','Steals the rhythm and layout, never the brand','Writes the brief and picks a direction'],
+  out:['Content inventory','Product brief','Direction'],
+  gate:['Gate 1, direction.','Only asks when the answer would actually change the result.'],f:['references/example-brief.md']},
+ {n:'Mockup',t:'Mockup + approval',f0:'references/stage-2-mockup.md',
+  in:['The brief and the content dump','Photos, pumped up to 4K where needed'],
+  does:['Bangs out a static HTML prototype, homepage first','Screenshots it at four widths','Keeps going till you sign it, then does the rest'],
+  out:['A signed-off, clickable mockup of every page'],
+  gate:['Gates 2 and 3.','Homepage first, then every page. WordPress stays locked till both get a yes.'],f:['references/images.md','scripts/hero_grade.py']},
+ {n:'Build',t:'Native Elementor build',f0:'references/stage-3-build.md',
+  in:['The approved mockup. It is law.','A local WordPress on plain Hello Elementor'],
+  does:['Rebuilds every bit as native containers and widgets','One companion plugin, only where native can\'t cut it','Checks every page against the mockup at every width'],
+  out:['A local site that matches the mockup','The companion plugin'],
+  gate:['No gate here.','This all happens on your machine. Touching a real site is gate 4.'],f:['references/native-widget-map.md','references/lessons-learned.md','scripts/clone_plugin.py']},
+ {n:'Package',t:'Packaging',f0:'references/stage-4-package.md',
+  in:['The local build','The plugin source'],
+  does:['Exports the kit and fixes its manifest','Zips the plugin and the media','Checks every bundled licence. No keys ship. Ever.'],
+  out:['Kit ZIP','Plugin ZIP','Media ZIP','Install, admin and developer docs'],
+  gate:['Gate 4 is next.','Nothing touches a real site without your yes, for that site and those exact steps.'],f:['scripts/finalize_kit.py','scripts/package_plugin.py']},
+ {n:'Verify',t:'Verify + hand off',f0:'references/stage-5-verify.md',
+  in:['The three ZIPs','A fresh, empty WordPress'],
+  does:['Imports everything on a clean install','Diffs screenshots and CSS against the mockup','Runs Lighthouse and reports only what it measured'],
+  out:['Clean-install report','Diff and QA results','Optional staging deploy'],
+  gate:['Gate 5 lurks everywhere.','Paid plans, upgrades and new accounts always wait for you.'],f:['references/staging-deploy.md','scripts/qa/']}];
+const G=[['Direction','Only when the answer would change the result.','End of stage 1','-3deg'],['Homepage mockup','Signed off at desktop, tablet and phone before any other page.','Stage 2','2deg'],['All pages','Liking one section is not approving the pages.','Stage 2','-1.5deg'],['Real site writes','Installs, imports, uploads, edits, settings. Per named site.','Before stage 5','2.5deg'],['Costs + accounts','Paid plans, upgrades, new accounts. Never behind your back.','Anywhere','-2deg']];
+$('stk').innerHTML=G.map((g,i)=>`<li style="--r:${g[3]}"><div class="art"><span>${i+1}</span><img src="assets/gate-${i+1}.webp" alt="" loading="lazy" onerror="this.remove()"></div><b>${esc(g[0])}</b><p>${esc(g[1])}</p><em>${esc(g[2])}</em></li>`).join('');
+
+{const h=location.hostname;const own=h.endsWith('.github.io')?h.split('.')[0]:document.documentElement.dataset.owner;
+ if(own){const u=`https://github.com/${own}/elementorize`;$('url').textContent=u;$('repo').href=u}}
+document.querySelectorAll('.ag').forEach(b=>b.onclick=()=>{const cx=b.dataset.a==='codex';document.querySelectorAll('.ag').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));$('dest').textContent=cx?'~/.codex/skills/elementorize':'~/.claude/skills/elementorize';$('wdest').textContent=$('wdest').dataset[cx?'codex':'claude'];$('agname').textContent=cx?'Codex':'Claude Code';$('agn').hidden=!cx;$('cpok').textContent=''});
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('cpok').textContent='Got it. Paste it in a terminal.'}catch{$('cpok').textContent='Select the line above and copy it.'}};
+
+const box3=$('scene'),cv=$('cv'),bub=$('bub');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,300);
+scene.add(new THREE.AmbientLight(0xffffff,1.25));
+const sun=new THREE.DirectionalLight(0xffffff,2.1);sun.position.set(-5,14,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,1024);
+Object.assign(sun.shadow.camera,{left:-17,right:17,top:9,bottom:-9});scene.add(sun);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(90,40),new THREE.ShadowMaterial({color:0x07126b,opacity:.5}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const grad=new THREE.DataTexture(new Uint8Array([120,195,255]),3,1,THREE.RedFormat);grad.minFilter=grad.magFilter=THREE.NearestFilter;grad.needsUpdate=true;
+const C={red:0xff2e1f,cob:0x1f3cff,ink:0x0d0d0d,cream:0xf4ecd9,yel:0xffd400,white:0xffffff};
+const T=(c,o={})=>new THREE.MeshToonMaterial({color:c,gradientMap:grad,...o});
+const inkM=new THREE.MeshBasicMaterial({color:C.ink,side:THREE.BackSide}),tk=.06;
+function box(w,h,d,c,m){const x=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m||T(c));x.castShadow=x.receiveShadow=true;x.add(new THREE.Mesh(new THREE.BoxGeometry(w+tk,h+tk,d+tk),inkM));return x}
+function solid(geo,c,s=1.07){const x=new THREE.Mesh(geo,T(c));x.castShadow=true;const o=new THREE.Mesh(geo,inkM);o.scale.setScalar(s);x.add(o);return x}
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+const X=[-10,-5,0,5,10],Z=[1,-1,1,-1,1];
+const curve=new THREE.CatmullRomCurve3([V(-15.5,.3,2),...X.map((x,i)=>V(x,.3,Z[i])),V(15.5,.3,-.6)],false,'centripetal');
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,500,.09,8),T(C.ink)));
+{const N=80,im=new THREE.InstancedMesh(new THREE.BoxGeometry(.9,.07,.16),T(C.cream),N),o=new THREE.Object3D();
+ for(let i=0;i<N;i++){const u=i/(N-1),p=curve.getPointAt(u),tg=curve.getTangentAt(u);o.position.set(p.x,.04,p.z);o.rotation.set(0,Math.atan2(tg.x,tg.z),0);o.updateMatrix();im.setMatrixAt(i,o.matrix)}
+ im.receiveShadow=true;scene.add(im)}
+const nearU=p=>{let b=0,d=1e9;for(let i=0;i<=1500;i++){const q=curve.getPointAt(i/1500).distanceTo(p);if(q<d){d=q;b=i/1500}}return b};
+
+const St=S.map((s,i)=>{const g=new THREE.Group();g.position.set(X[i],0,Z[i]);
+ const plate=solid(new THREE.CylinderGeometry(1.4,1.5,.24,48),i%2?C.cream:C.yel,1.04);plate.position.y=.12;plate.receiveShadow=true;g.add(plate);
+ const parts=new THREE.Group();parts.position.y=.24;g.add(parts);scene.add(g);return{g,parts,items:[],u:nearU(V(X[i],.3,Z[i]))}});
+St[0].items=[0,1,2].map(k=>{const s=box(.95,.62,.04,C.cream);const h=box(.95,.12,.05,C.red);h.position.y=.25;s.add(h);
+ s.position.set(-.55+k*.55,.85+k*.1,-.35+k*.1);s.rotation.set(-.12,(1-k)*.35,0);St[0].parts.add(s);return s});
+{const p=St[1],st=box(.1,.75,.1,C.ink);st.position.y=.37;const sc=box(1.8,1.1,.08,C.cream);sc.position.set(0,1.15,0);sc.rotation.x=-.15;
+ const h=box(1.5,.36,.03,C.cob);h.position.set(0,.22,.06);sc.add(h);[-.5,0,.5].forEach(x=>{const c=box(.42,.3,.03,C.red);c.position.set(x,-.22,.06);sc.add(c)});
+ p.parts.add(st,sc);p.items=[sc]}
+{const p=St[2];[[1.5],[.72,.72],[.46,.46,.46]].forEach((r,ri)=>{let x=-.75;r.forEach(w=>{const b=box(w-.06,.3,.5,ri?C.cream:C.red);b.userData={y:.17+ri*.37,k:p.items.length};b.position.set(x+w/2,b.userData.y,0);x+=w+.03;p.parts.add(b);p.items.push(b)})})}
+{const p=St[3];[[-.62,C.red],[0,C.cob],[.62,C.yel]].forEach(([x,c],k)=>{const b=box(.5,.5,.5,c);b.position.set(x,.25,k===1?-.25:.2);const l=box(.56,.09,.56,C.cream);l.position.y=.28;b.add(l);p.parts.add(b);p.items.push(b)})}
+let check;{const p=St[4],sc=box(1.1,1.3,.08,C.cream);sc.position.y=.75;const ring=solid(new THREE.TorusGeometry(.9,.06,10,64),C.yel,1.2);ring.rotation.x=Math.PI/2;
+ check=new THREE.Group();const a=box(.14,.42,.12,C.ink),b=box(.14,.85,.12,C.ink);a.position.set(-.18,-.05,0);a.rotation.z=.75;b.position.set(.17,.12,0);b.rotation.z=-.62;check.add(a,b);check.position.set(0,.8,.12);check.scale.setScalar(.001);
+ p.parts.add(sc,ring,check);p.items=[sc,ring]}
+
+const sc2=document.createElement('canvas');sc2.width=256;sc2.height=16;{const x=sc2.getContext('2d');for(let i=0;i<8;i++){x.fillStyle=i%2?'#f4ecd9':'#ff2e1f';x.fillRect(i*32,0,32,16)}}
+const stex=new THREE.CanvasTexture(sc2);stex.colorSpace=THREE.SRGBColorSpace;
+const gU=[(St[0].u+St[1].u)/2,St[1].u+(St[2].u-St[1].u)*.38,St[1].u+(St[2].u-St[1].u)*.64,(St[3].u+St[4].u)/2];
+const gates=gU.map(u=>{const g=new THREE.Group(),p=curve.getPointAt(u),tg=curve.getTangentAt(u);g.position.set(p.x,0,p.z);g.rotation.y=Math.atan2(tg.x,tg.z);
+ const post=solid(new THREE.CylinderGeometry(.09,.09,1.1,12),C.ink);post.position.set(1.05,.55,0);
+ const base=box(.4,.12,.4,C.ink);base.position.set(1.05,.06,0);
+ const piv=new THREE.Group();piv.position.set(1.05,.95,0);const arm=box(2.25,.16,.12,0,new THREE.MeshToonMaterial({map:stex,gradientMap:grad}));arm.position.x=-1.12;piv.add(arm);
+ const lamp=solid(new THREE.SphereGeometry(.13,16,12),C.red);lamp.position.set(1.05,1.2,0);g.add(post,base,piv,lamp);scene.add(g);return{u,g,piv,lamp,to:0,fly:0,pv:V(0,0,0),sp:V(0,0,0)}});
+const P0=V(1.05,.95,0);
+function fix(g){g.piv.position.copy(P0);g.piv.rotation.set(0,0,0);g.fly=0}
+function wreck(g){g.piv.position.set(-.2,.14,.9);g.piv.rotation.set(Math.PI/2,0,.35);g.fly=-1}
+function smashGate(g){if(reduce)return wreck(g);g.fly=1;g.pv.set(-2.2,5.5,4.5);g.sp.set(9,3,-6)}
+
+const rider=new THREE.Group();scene.add(rider);
+{const sh=new THREE.Mesh(new THREE.CircleGeometry(.75,32),new THREE.MeshBasicMaterial({color:0x07126b,transparent:true,opacity:.45,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.03;sh.scale.set(1,.55,1);rider.add(sh)}
+const POSES=['research','mockup','build','package','verify','wait','run','win','smash'],tex={},BH=3.5;
+const bot=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthTest:false}));bot.center.set(.5,0);bot.renderOrder=10;bot.visible=false;scene.add(bot);
+let pose='';
+function curPose(){return state==='done'?'win':state==='smash'?'smash':state==='wait'?'wait':state==='dwell'&&sel>=0?POSES[sel]:'run'}
+function setPose(p){if(p===pose||!tex[p])return;pose=p;bot.material.map=tex[p];bot.material.needsUpdate=true;bot.visible=true}
+{const ld=new THREE.TextureLoader();POSES.forEach(p=>ld.load(`assets/blok-${p}.webp`,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;tex[p]=t}))}
+
+const CN=160,conf=new THREE.InstancedMesh(new THREE.BoxGeometry(.13,.13,.03),new THREE.MeshToonMaterial({gradientMap:grad}),CN);conf.count=0;scene.add(conf);
+const cp=[],cvl=[],cr=[],pal=[C.red,C.yel,C.cream,C.ink,C.white].map(c=>new THREE.Color(c));
+for(let i=0;i<CN;i++){cp.push(V(0,0,0));cvl.push(V(0,0,0));cr.push(V(0,0,0));conf.setColorAt(i,pal[i%pal.length])}
+let ct=0,shake=0;function burst(o=rider.position,n=CN,pw=1,y=1.3){for(let i=0;i<n;i++){cp[i].set(o.x,y,o.z);cvl[i].set((Math.random()-.5)*7*pw,(4+Math.random()*6)*pw,(Math.random()-.5)*4*pw);cr[i].set(Math.random()*6,Math.random()*6,0)}conf.count=n;ct=3.2*Math.max(.6,pw)}
+
+const gtags=gates.map((g,k)=>{const d=document.createElement('div');d.className='gtag';d.setAttribute('aria-hidden','true');d.innerHTML=`<b>Gate ${k+1}</b><i>${['Direction','Homepage','All pages','Real site'][k]}</i>`;box3.appendChild(d);return d});
+const tags=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='tag';b.innerHTML=`<b>${i+1}</b><i>${esc(s.n)}</i>`;b.setAttribute('aria-label',`Jump to stage ${i+1}: ${s.t}`);b.onclick=()=>jump(i);box3.appendChild(b);return b});
+
+const stops=[...St.map((s,i)=>({u:s.u,st:i})),...gates.map((g,k)=>({u:g.u-.013,gate:k}))].sort((a,b)=>a.u-b.u);
+const END=.97;let hit=false,u=0,si=0,state='ride',hold=0,sel=-1,wk=-1,hop=0,talk=0,line='';
+const yes=$('yes'),hint=$('hint'),autoBox=$('auto');
+const lines=['I only build what you signed.','No Pro files in my pockets.','Native widgets or bust.','Mockup is law.','Rawr. Approved means approved.','Checked the licences. Twice.','Poke me again. I dare you.'];
+function select(i){if(i===sel)return;sel=i;const s=S[i];$('wt').textContent=s.f0;
+ $('wb').innerHTML=`<h3>${esc(s.t)}</h3><div class="cols"><div><h4>Goes in</h4><ul>${s.in.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Claude does</h4><ul>${s.does.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Comes out</h4><ul>${s.out.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+ <div class="gl"><b>${esc(s.gate[0])}</b> ${esc(s.gate[1])}</div><div class="files">${s.f.map(x=>`<code>${esc(x)}</code>`).join('')}</div>`;
+ tags.forEach((t,k)=>t.setAttribute('aria-pressed',String(k===i)))}
+function setUI(){const n=gates.filter(g=>g.to===1).length;$('cnt').textContent=n;
+ if(state==='wait'){yes.disabled=false;yes.textContent='Yes! Smash it';yes.classList.toggle('on',!autoBox.checked);hint.textContent=`Gate ${wk+1}: ${G[wk][0]}. Blok won't budge till you say yes.`}
+ else if(state==='done'){yes.disabled=false;yes.textContent='Run it back';yes.classList.remove('on');hint.textContent='Shipped. Four gates, four smashes, every one with your yes.'}
+ else if(state==='smash'){yes.disabled=true;yes.classList.remove('on');hint.textContent=`SMASH. Gate ${wk+1} is toast.`}
+ else{yes.disabled=true;yes.textContent='Yes! Smash it';yes.classList.remove('on');hint.textContent='Blok\'s off. He stops dead at every barrier till you say yes.'}}
+function approve(){if(state==='done')return restart();if(state!=='wait')return;gates[wk].to=1;hop=.6;state='smash';hold=reduce?0:.9;hit=false;setUI()}
+function restart(){u=0;si=0;gates.forEach(g=>{g.to=0;fix(g)});check.scale.setScalar(.001);state='ride';sel=-1;select(0);setUI()}
+function jump(i){u=St[i].u;si=stops.findIndex(s=>s.u>u+1e-6);if(si<0)si=stops.length;gates.forEach(g=>{g.to=g.u<u?1:0;g.to?wreck(g):fix(g)});check.scale.setScalar(.001);select(i);state='dwell';hold=reduce?0:2.2;setUI()}
+yes.onclick=approve;autoBox.onchange=()=>{if(autoBox.checked&&state==='wait')hold=.6;setUI()};
+$('prev').onclick=()=>jump(Math.max(0,(sel<0?0:sel)-1));$('next').onclick=()=>jump(Math.min(4,(sel<0?0:sel)+1));
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,button'))return;if(e.key==='y'||e.key==='Y')approve()});
+
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),ptr=new THREE.Vector2();
+addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();ptr.set(THREE.MathUtils.clamp((e.clientX-r.left)/r.width*2-1,-1.5,1.5),THREE.MathUtils.clamp(-(e.clientY-r.top)/r.height*2+1,-1.5,1.5))},{passive:true});
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+ const hit=ray.intersectObjects([bot,...St.map(s=>s.g)],true)[0];let o=hit&&hit.object;while(o&&o!==bot&&!St.some(s=>s.g===o))o=o.parent;if(!o)return;
+ if(o===bot){hop=1;line=lines[(lines.indexOf(line)+1)%lines.length];talk=2.4}else jump(St.findIndex(s=>s.g===o))});
+
+const tgt=V(0,0,0),v=V(0,0,0);let narrow=false,t0=performance.now();
+function size(){const w=box3.clientWidth,h=box3.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;narrow=cam.aspect<1.45;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(box3);size();
+function frame(now){const dt=Math.min(.05,Math.max(0,(now-t0)/1000||0));t0=now;const t=now/1000,a=reduce?0:1;
+ if(state==='ride'){const nx=si<stops.length?stops[si].u:END;u=reduce?nx:Math.min(nx,u+Math.min(.055,Math.max(.014,(nx-u)*1.6))*dt);
+  if(u>=nx-1e-6){if(si>=stops.length){state='done';check.scale.setScalar(reduce?1:.001);if(!reduce)burst();setUI()}else{const s=stops[si++];
+   if(s.st!==undefined){select(s.st);state='dwell';hold=reduce?0:1.4}else{wk=s.gate;state='wait';hold=.9;setUI()}}}}
+ else if(state==='dwell'){hold-=dt;if(hold<=0){state='ride';setUI()}}
+ else if(state==='smash'){hold-=dt;if(!hit&&hold<=(reduce?1:.62)){hit=true;const g=gates[wk];smashGate(g);if(!reduce){const w=V();g.piv.getWorldPosition(w);burst(w,70,.6,.9);shake=.35}}if(hold<=0){state='ride';setUI()}}
+ else if(state==='wait'&&autoBox.checked){hold-=dt;if(hold<=0)approve()}
+ u=THREE.MathUtils.clamp(u,0,1);const p=curve.getPointAt(u),tg=curve.getTangentAt(u);rider.position.set(p.x,0,p.z);rider.rotation.y=Math.atan2(tg.x,tg.z);
+ const moving=state==='ride';hop=Math.max(0,hop-dt*2.2);setPose(curPose());
+ const front=state==='dwell'||state==='done'?1.15:.35;bot.position.set(rider.position.x,.12+((hop>0?Math.sin((1-hop)*Math.PI)*.7:0)+(moving?Math.abs(Math.sin(t*11))*.14:0))*a,rider.position.z+front);
+ bot.material.rotation=(moving?Math.sin(t*11)*.05:Math.sin(t*1.6)*.025)*a;
+ if(pose){const im=tex[pose].image,sq=1+(moving?Math.sin(t*22)*.035:0)*a;bot.scale.set(BH*im.width/im.height*(2-sq),BH*sq,1)}
+ gates.forEach((g,k)=>{if(g.fly>0){g.pv.y-=14*dt;g.piv.position.addScaledVector(g.pv,dt);g.piv.rotation.x+=g.sp.x*dt;g.piv.rotation.y+=g.sp.y*dt;g.piv.rotation.z+=g.sp.z*dt;if(g.piv.position.y<.14&&g.pv.y<0){g.pv.multiplyScalar(.35);g.pv.y*=-1;g.sp.multiplyScalar(.4);if(Math.abs(g.pv.y)<.8){g.piv.position.y=.14;g.fly=-1;g.piv.rotation.x=Math.PI/2}}}
+  g.lamp.material.color.set(g.to||(state==='wait'&&wk===k&&(reduce||Math.floor(t*3)%2))?C.yel:C.red)});
+ St[0].items.forEach((s,k)=>s.position.y=.85+k*.1+Math.sin(t*1.6+k)*.06*a);St[1].items[0].rotation.y=Math.sin(t*.8)*.14*a;
+ St[2].items.forEach(b=>{const ph=(t*.55)%1.8-b.userData.k*.07;b.position.y=b.userData.y+(a&&sel===2?Math.max(0,.5-ph*2.5)*1.4:0)});
+ St[3].items.forEach((b,k)=>{b.rotation.y=Math.sin(t+k)*.22*a;b.children[1].position.y=.28+Math.max(0,Math.sin(t*2.4+k*1.3))*.1*a});
+ St[4].items[1].position.y=.75+Math.sin(t*1.8)*.62*a;if(state==='done'&&!reduce)check.scale.setScalar(THREE.MathUtils.damp(check.scale.x,1,6,dt));
+ St.forEach((s,i)=>s.g.scale.setScalar(THREE.MathUtils.damp(s.g.scale.x,i===sel?1.1:1,8,dt||1)));
+ if(ct>0){ct-=dt;const o=new THREE.Object3D();for(let i=0;i<CN;i++){cvl[i].y-=9.8*dt;cp[i].addScaledVector(cvl[i],dt);if(cp[i].y<.05){cp[i].y=.05;cvl[i].multiplyScalar(.3)}o.position.copy(cp[i]);o.rotation.set(cr[i].x*t,cr[i].y*t,0);o.updateMatrix();conf.setMatrixAt(i,o.matrix)}conf.instanceMatrix.needsUpdate=true;if(ct<=0)conf.count=0}
+ tgt.set(narrow?THREE.MathUtils.damp(tgt.x,rider.position.x,3,dt||1):0,-.4,0);
+ const half=narrow?3.9:13.6,dist=half/(Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.aspect);shake=Math.max(0,shake-dt);const sk=shake*shake*2.4;cam.position.set(tgt.x+(Math.random()-.5)*sk,dist*.5+(Math.random()-.5)*sk,dist*.87);cam.lookAt(tgt);
+ R.render(scene,cam);
+ const w=box3.clientWidth,h=box3.clientHeight;
+ gtags.forEach((d,k)=>{const g=gates[k];g.g.localToWorld(v.set(1.05,1.75,0)).project(cam);const x=(v.x+1)/2*w,y=(1-v.y)/2*h;d.style.transform=`translate(${x}px,${y}px) translate(-50%,calc(-100% - ${k===1?26:0}px)) rotate(${k%2?3:-3}deg)`;d.style.visibility=x>-60&&x<w+60&&Math.abs(g.u-u)>.045?'visible':'hidden';d.classList.toggle('done',g.to===1)});
+ tags.forEach((b,i)=>{v.set(X[i],0,Z[i]+1.75).project(cam);const x=(v.x+1)/2*w,y=(1-v.y)/2*h;b.style.transform=`translate(${x}px,${Math.min(y,h-46)}px) translate(-50%,0)`;b.style.visibility=x>-30&&x<w+30?'visible':'hidden'});
+ talk=Math.max(0,talk-dt);const msg=state==='wait'?`Gate ${wk+1}: ${G[wk][0]}. Smash it?`:state==='smash'?'SMAAASH!':state==='done'?'Shipped! Now go install me.':talk>0?line:'';
+ if(msg&&bub.textContent!==msg)bub.textContent=msg;v.set(bot.position.x,bot.position.y+BH+.15,bot.position.z).project(cam);
+ bub.style.transform=`translate(${Math.min(Math.max((v.x+1)/2*w-30,4),w-250)}px,${Math.max((1-v.y)/2*h,bub.offsetHeight+8)}px) translate(0,-100%)`;bub.style.opacity=msg?1:0}
+select(0);setUI();R.setAnimationLoop(frame);
+}
+</script>
+</body>
+</html>

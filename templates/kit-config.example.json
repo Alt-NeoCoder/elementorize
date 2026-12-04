@@ -1,0 +1,21 @@
+{
+  "name": "acme",
+  "title": "Acme Corporation",
+  "author": "Acme Corporation",
+  "description": "Ten pages, Theme Builder header and footer, section templates and the site settings of the Acme website. Needs Hello Elementor, Elementor, Elementor Pro features (Theme Builder, Form) and the Acme Elements plugin. Import acme-kit-media.zip (Tools > Acme Kit Media) before this kit.",
+  "keep_plugins": [
+    "elementor/elementor.php",
+    "pro-elements/pro-elements.php",
+    "acme-elements/acme-elements.php"
+  ],
+  "keep_experiments": [
+    "container",
+    "nested-elements",
+    "additional_custom_breakpoints",
+    "e_optimized_markup",
+    "e_optimized_css_files",
+    "e_font_icon_svg",
+    "theme_builder_v2",
+    "hello-theme-header-footer"
+  ]
+}

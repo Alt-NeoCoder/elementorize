@@ -1,0 +1,39 @@
+/*
+ * Acme Elements: editor panel only (loaded on elementor/editor/after_enqueue_styles).
+ * Marks the plugin's widgets and controls so editors can tell them from Elementor's own.
+ */
+
+/* Widget tiles in the "Acme Elements" category */
+#elementor-panel-category-acme .elementor-element .icon {
+	color: #1769aa;
+}
+#elementor-panel-category-acme .elementor-element:hover .icon {
+	color: #102a43;
+}
+#elementor-panel-category-acme .elementor-element::after {
+	content: "";
+	position: absolute;
+	inset-block-start: 6px;
+	inset-inline-end: 6px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #c6ff00;
+	box-shadow: 0 0 0 1px rgba(16, 42, 67, .25);
+}
+#elementor-panel-category-acme .elementor-element {
+	position: relative;
+}
+
+/* Advanced → Acme Motion Effects, and Image → Focal point */
+.elementor-control-ac_motion_section .elementor-panel-heading-title::before,
+.elementor-control-ac_focus_heading .elementor-control-title::before {
+	content: "";
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	margin-inline-end: 8px;
+	border-radius: 50%;
+	background: #1769aa;
+	vertical-align: middle;
+}

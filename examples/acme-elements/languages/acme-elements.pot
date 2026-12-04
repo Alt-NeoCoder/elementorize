@@ -1,0 +1,829 @@
+# Copyright (C) 2026 Acme Corporation
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-02T09:35:49+00:00\n"
+"Project-Id-Version: Acme Elements 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/acme-elements\n"
+"X-Domain: acme-elements\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: acme-elements.php:5
+#: includes/class-plugin.php:183
+msgid "Acme Elements"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: acme-elements.php:7
+msgid "https://acme.example/"
+msgstr ""
+
+#. Description of the plugin
+#: acme-elements.php:9
+msgid "Custom Elementor widgets, native motion controls (no animation library; Lenis for smooth scrolling) and the self-hosted Host Grotesk font for the Acme Elementor kit."
+msgstr ""
+
+#. Author of the plugin
+#: acme-elements.php:19
+msgid "Acme Corporation"
+msgstr ""
+
+#: includes/class-image-focus.php:39
+msgid "Focal point (cropped photos)"
+msgstr ""
+
+#: includes/class-image-focus.php:45
+msgid "Horizontal"
+msgstr ""
+
+#: includes/class-image-focus.php:46
+msgid "Vertical"
+msgstr ""
+
+#: includes/class-image-focus.php:61
+msgid "Which part of the photo stays in view when its frame crops it. 50% / 50% is the centre."
+msgstr ""
+
+#: includes/class-kit-media.php:52
+#: includes/class-kit-media.php:53
+#: includes/class-kit-media.php:68
+msgid "Acme Kit Media"
+msgstr ""
+
+#. translators: 1: images added, 2: images already present, 3: images skipped
+#: includes/class-kit-media.php:76
+#, php-format
+msgid "Added %1$d images, %2$d were already in the Media Library, %3$d skipped. You can now import the Acme Elementor kit."
+msgstr ""
+
+#: includes/class-kit-media.php:84
+msgid "Step 1 of the kit installation. Upload acme-kit-media.zip from the kit package. The photographs are added to the Media Library with their alternative text, so the kit import in step 2 uses them."
+msgstr ""
+
+#: includes/class-kit-media.php:89
+msgid "Import media"
+msgstr ""
+
+#: includes/class-kit-media.php:98
+msgid "You do not have permission to import media."
+msgstr ""
+
+#: includes/class-kit-media.php:102
+msgid "No file was uploaded."
+msgstr ""
+
+#: includes/class-kit-media.php:106
+msgid "Upload the .zip file from the kit package."
+msgstr ""
+
+#: includes/class-kit-media.php:155
+msgid "This is not the Acme kit media archive (media.json is missing)."
+msgstr ""
+
+#: includes/class-kit-tab.php:36
+msgid "Acme Motion"
+msgstr ""
+
+#: includes/class-kit-tab.php:81
+msgid "Smooth scrolling"
+msgstr ""
+
+#: includes/class-kit-tab.php:84
+msgid "Eases mouse-wheel and trackpad scrolling (Lenis). Touch, keyboard and scrollbar stay native. Off with reduced motion and in the editor."
+msgstr ""
+
+#: includes/class-kit-tab.php:91
+msgid "Smoothness"
+msgstr ""
+
+#: includes/class-kit-tab.php:95
+msgid "Lower is softer. 0.10 is the approved setting."
+msgstr ""
+
+#: includes/class-kit-tab.php:103
+msgid "Section exit blur"
+msgstr ""
+
+#: includes/class-kit-tab.php:106
+msgid "Master switch for every element with Exit blur turned on."
+msgstr ""
+
+#: includes/class-motion.php:46
+msgid "Acme Motion Effects"
+msgstr ""
+
+#: includes/class-motion.php:55
+msgid "Effects play on the live page only. In the editor everything stays still and selectable. Reduced-motion visitors see the final layout."
+msgstr ""
+
+#: includes/class-motion.php:64
+msgid "Entrance"
+msgstr ""
+
+#: includes/class-motion.php:68
+#: includes/class-motion.php:252
+msgid "None"
+msgstr ""
+
+#: includes/class-motion.php:69
+msgid "Fade and rise"
+msgstr ""
+
+#: includes/class-motion.php:70
+msgid "Heading line mask"
+msgstr ""
+
+#: includes/class-motion.php:71
+msgid "Image unmask"
+msgstr ""
+
+#: includes/class-motion.php:72
+msgid "Hero entrance (on load)"
+msgstr ""
+
+#: includes/class-motion.php:80
+msgid "Duration (s)"
+msgstr ""
+
+#: includes/class-motion.php:86
+msgid "Defaults: rise 0.7, heading 0.8, image 1.0."
+msgstr ""
+
+#: includes/class-motion.php:93
+msgid "Delay (s)"
+msgstr ""
+
+#: includes/class-motion.php:104
+msgid "Rise distance (px)"
+msgstr ""
+
+#: includes/class-motion.php:115
+msgid "Easing"
+msgstr ""
+
+#: includes/class-motion.php:119
+msgid "Default (power3.out)"
+msgstr ""
+
+#: includes/class-motion.php:132
+msgid "Starts when"
+msgstr ""
+
+#: includes/class-motion.php:135
+msgid "When the effect starts: the element edge, then the screen position it reaches (for example \"top 85%\")."
+msgstr ""
+
+#: includes/class-motion.php:144
+msgid "Photo parallax"
+msgstr ""
+
+#: includes/class-motion.php:147
+msgid "The photo inside drifts against the scroll (desktop full, tablet half, phones off)."
+msgstr ""
+
+#: includes/class-motion.php:153
+msgid "Parallax distance (%)"
+msgstr ""
+
+#: includes/class-motion.php:164
+msgid "Depth"
+msgstr ""
+
+#: includes/class-motion.php:169
+msgid "Moves the block slightly against the scroll. 0.08–0.12 is the approved range; empty is off."
+msgstr ""
+
+#: includes/class-motion.php:175
+msgid "Exit blur"
+msgstr ""
+
+#: includes/class-motion.php:177
+msgid "Softens this photo layer as it leaves the top of the screen. Use on photos only, never on text, buttons or forms."
+msgstr ""
+
+#: includes/class-motion.php:181
+msgid "Blur desktop (px)"
+msgstr ""
+
+#: includes/class-motion.php:182
+msgid "Blur tablet (px)"
+msgstr ""
+
+#: includes/class-motion.php:183
+msgid "Blur phone (px)"
+msgstr ""
+
+#: includes/class-motion.php:203
+msgid "Section opens out"
+msgstr ""
+
+#: includes/class-motion.php:206
+msgid "A full-width section grows from a slightly inset frame as it enters."
+msgstr ""
+
+#: includes/class-motion.php:212
+msgid "Start inset (%)"
+msgstr ""
+
+#: includes/class-motion.php:225
+msgid "Cursor-responsive hero"
+msgstr ""
+
+#: includes/class-motion.php:229
+msgid "Turn on for the hero section that holds a Hero Media widget: photo settles in on load, follows the mouse in depth and sinks as the page scrolls. Mouse only; touch screens get the scroll part."
+msgstr ""
+
+#: includes/class-motion.php:235
+msgid "Cursor intensity"
+msgstr ""
+
+#: includes/class-motion.php:247
+msgid "Hero layer"
+msgstr ""
+
+#: includes/class-motion.php:253
+msgid "Copy (follows cursor, drifts up)"
+msgstr ""
+
+#: includes/class-motion.php:254
+msgid "Detail (follows cursor further)"
+msgstr ""
+
+#: includes/class-motion.php:256
+msgid "Only inside a cursor-responsive hero."
+msgstr ""
+
+#: includes/class-motion.php:265
+msgid "Horizontal scroll row"
+msgstr ""
+
+#: includes/class-motion.php:269
+msgid "Turn on for the container that holds the cards. Its top-level section pins and vertical scrolling moves the cards right to left; the distance is measured from the cards, however many there are. Without motion it is a swipeable row."
+msgstr ""
+
+#: includes/class-motion.php:275
+msgid "Scrub smoothing (s)"
+msgstr ""
+
+#: includes/class-motion.php:287
+msgid "Cards across"
+msgstr ""
+
+#: includes/class-motion.php:293
+msgid "Including the peek of the next card."
+msgstr ""
+
+#: includes/class-motion.php:301
+msgid "Photo aspect ratio (width ÷ height)"
+msgstr ""
+
+#: includes/class-motion.php:314
+msgid "Card text height (px)"
+msgstr ""
+
+#: includes/class-motion.php:319
+msgid "Room kept for the words under each photo while pinned."
+msgstr ""
+
+#: includes/class-motion.php:329
+msgid "Smart header"
+msgstr ""
+
+#: includes/class-motion.php:333
+msgid "For the top container of the Theme Builder header: fixed, transparent over the hero, solid while scrolling, slides away when idle."
+msgstr ""
+
+#: includes/class-motion.php:339
+msgid "Hide after idle (ms)"
+msgstr ""
+
+#: includes/class-motion.php:345
+msgid "0 keeps it shown."
+msgstr ""
+
+#: includes/class-motion.php:352
+msgid "Scrolled background"
+msgstr ""
+
+#: includes/class-motion.php:361
+msgid "Scrolled text colour"
+msgstr ""
+
+#: includes/class-plugin.php:221
+msgid "Acme Line"
+msgstr ""
+
+#: includes/class-plugin.php:241
+msgid "Acme (self-hosted)"
+msgstr ""
+
+#: includes/class-plugin.php:262
+msgid "Acme Elements needs the Elementor plugin. Install and activate Elementor to use its widgets and motion controls."
+msgstr ""
+
+#. translators: %s: minimum Elementor version.
+#: includes/class-plugin.php:273
+#, php-format
+msgid "Acme Elements needs Elementor %s or newer. Update Elementor to use its widgets and motion controls."
+msgstr ""
+
+#: includes/class-plugin.php:284
+msgid "Acme Elements: the kit’s header, footer and enquiry forms use Elementor Pro (Theme Builder and Form widget). Activate your licensed Elementor Pro before importing the kit."
+msgstr ""
+
+#: widgets/class-back-to-top.php:25
+msgid "Back to Top"
+msgstr ""
+
+#: widgets/class-back-to-top.php:37
+#: widgets/class-back-to-top.php:70
+msgid "Button"
+msgstr ""
+
+#: widgets/class-back-to-top.php:41
+#: widgets/class-process-steps.php:44
+msgid "Icon"
+msgstr ""
+
+#: widgets/class-back-to-top.php:49
+msgid "Accessible label"
+msgstr ""
+
+#: widgets/class-back-to-top.php:51
+msgid "Back to top"
+msgstr ""
+
+#: widgets/class-back-to-top.php:57
+msgid "Show after (screens)"
+msgstr ""
+
+#: widgets/class-back-to-top.php:77
+#: widgets/class-site-navigation.php:340
+msgid "Size"
+msgstr ""
+
+#: widgets/class-back-to-top.php:87
+msgid "Distance from corner"
+msgstr ""
+
+#: widgets/class-back-to-top.php:95
+#: widgets/class-section-nav.php:85
+#: widgets/class-site-navigation.php:252
+#: widgets/class-site-navigation.php:293
+msgid "Background"
+msgstr ""
+
+#: widgets/class-back-to-top.php:96
+msgid "Icon colour"
+msgstr ""
+
+#: widgets/class-back-to-top.php:97
+#: widgets/class-site-navigation.php:268
+msgid "Hover background"
+msgstr ""
+
+#: widgets/class-back-to-top.php:98
+msgid "Hover icon colour"
+msgstr ""
+
+#: widgets/class-back-to-top.php:112
+#: widgets/class-site-navigation.php:350
+msgid "Border radius"
+msgstr ""
+
+#: widgets/class-hero-media.php:27
+msgid "Hero Media"
+msgstr ""
+
+#: widgets/class-hero-media.php:39
+#: widgets/class-hero-media.php:91
+#: widgets/class-image-list.php:57
+msgid "Photo"
+msgstr ""
+
+#: widgets/class-hero-media.php:44
+msgid "Photo (desktop and tablet)"
+msgstr ""
+
+#: widgets/class-hero-media.php:53
+msgid "Phone crop (optional)"
+msgstr ""
+
+#: widgets/class-hero-media.php:56
+msgid "Shown below 768px. Leave empty to use the main photo."
+msgstr ""
+
+#: widgets/class-hero-media.php:62
+msgid "Alternative text"
+msgstr ""
+
+#: widgets/class-hero-media.php:65
+msgid "Empty uses the Media Library alt text. Leave the library alt empty for a purely decorative hero."
+msgstr ""
+
+#: widgets/class-hero-media.php:71
+msgid "Load first (LCP)"
+msgstr ""
+
+#: widgets/class-hero-media.php:74
+msgid "Loads the photo eagerly with high priority. Keep on for a hero at the top of the page."
+msgstr ""
+
+#: widgets/class-hero-media.php:80
+msgid "Cursor light"
+msgstr ""
+
+#: widgets/class-hero-media.php:83
+msgid "Soft light that follows the mouse when the section has Cursor-responsive hero on."
+msgstr ""
+
+#: widgets/class-hero-media.php:98
+msgid "Focal point X"
+msgstr ""
+
+#: widgets/class-hero-media.php:109
+msgid "Focal point Y"
+msgstr ""
+
+#: widgets/class-hero-media.php:120
+msgid "Colour behind the photo"
+msgstr ""
+
+#: widgets/class-hero-media.php:128
+msgid "Overlay"
+msgstr ""
+
+#: widgets/class-hero-media.php:145
+msgid "Overlay opacity"
+msgstr ""
+
+#: widgets/class-hero-media.php:154
+msgid "Cursor light colour"
+msgstr ""
+
+#: widgets/class-image-list.php:28
+msgid "Image List"
+msgstr ""
+
+#: widgets/class-image-list.php:40
+#: widgets/class-image-list.php:92
+msgid "Items"
+msgstr ""
+
+#: widgets/class-image-list.php:44
+#: widgets/class-image-list.php:135
+msgid "Layout"
+msgstr ""
+
+#: widgets/class-image-list.php:48
+msgid "Links (large label and arrow)"
+msgstr ""
+
+#: widgets/class-image-list.php:49
+msgid "Rows (heading and text)"
+msgstr ""
+
+#: widgets/class-image-list.php:66
+#: widgets/class-image-list.php:197
+#: widgets/class-process-steps.php:51
+#: widgets/class-process-steps.php:144
+msgid "Title"
+msgstr ""
+
+#: widgets/class-image-list.php:70
+msgid "Item"
+msgstr ""
+
+#: widgets/class-image-list.php:76
+msgid "Text (Rows layout)"
+msgstr ""
+
+#: widgets/class-image-list.php:84
+msgid "Link (Links layout)"
+msgstr ""
+
+#: widgets/class-image-list.php:97
+msgid "First item"
+msgstr ""
+
+#: widgets/class-image-list.php:98
+msgid "Second item"
+msgstr ""
+
+#: widgets/class-image-list.php:105
+msgid "Title tag (Rows layout)"
+msgstr ""
+
+#: widgets/class-image-list.php:115
+msgid "Follow the scroll"
+msgstr ""
+
+#: widgets/class-image-list.php:118
+msgid "Desktop and tablet: the row crossing the middle of the screen is shown."
+msgstr ""
+
+#: widgets/class-image-list.php:124
+msgid "Photo sizes attribute"
+msgstr ""
+
+#: widgets/class-image-list.php:127
+msgid "How wide the photo shows, so browsers pick the right file."
+msgstr ""
+
+#: widgets/class-image-list.php:142
+msgid "Photo aspect ratio"
+msgstr ""
+
+#: widgets/class-image-list.php:152
+msgid "Photo column width"
+msgstr ""
+
+#: widgets/class-image-list.php:162
+msgid "Sticky offset"
+msgstr ""
+
+#: widgets/class-image-list.php:172
+msgid "Divider"
+msgstr ""
+
+#: widgets/class-image-list.php:180
+msgid "Title colour"
+msgstr ""
+
+#: widgets/class-image-list.php:188
+msgid "Active title colour"
+msgstr ""
+
+#: widgets/class-image-list.php:205
+#: widgets/class-process-steps.php:61
+#: widgets/class-process-steps.php:121
+#: widgets/class-process-steps.php:152
+#: widgets/class-section-nav.php:51
+#: widgets/class-site-navigation.php:122
+#: widgets/class-site-navigation.php:174
+#: widgets/class-site-navigation.php:260
+#: widgets/class-site-navigation.php:301
+msgid "Text"
+msgstr ""
+
+#: widgets/class-process-steps.php:27
+msgid "Process Steps"
+msgstr ""
+
+#: widgets/class-process-steps.php:39
+#: widgets/class-process-steps.php:93
+msgid "Steps"
+msgstr ""
+
+#: widgets/class-process-steps.php:55
+msgid "Step"
+msgstr ""
+
+#: widgets/class-process-steps.php:73
+msgid "First step"
+msgstr ""
+
+#: widgets/class-process-steps.php:74
+msgid "Second step"
+msgstr ""
+
+#: widgets/class-process-steps.php:75
+msgid "Third step"
+msgstr ""
+
+#: widgets/class-process-steps.php:76
+msgid "Fourth step"
+msgstr ""
+
+#: widgets/class-process-steps.php:83
+msgid "Show numbers"
+msgstr ""
+
+#: widgets/class-process-steps.php:100
+msgid "Columns"
+msgstr ""
+
+#: widgets/class-process-steps.php:110
+msgid "Column gap"
+msgstr ""
+
+#: widgets/class-process-steps.php:118
+msgid "Line"
+msgstr ""
+
+#: widgets/class-process-steps.php:119
+msgid "Drawn line"
+msgstr ""
+
+#: widgets/class-process-steps.php:120
+msgid "Numbers and titles"
+msgstr ""
+
+#: widgets/class-process-steps.php:136
+#: widgets/class-row-progress.php:106
+msgid "Number"
+msgstr ""
+
+#: widgets/class-process-steps.php:159
+msgid "Icon size"
+msgstr ""
+
+#: widgets/class-row-progress.php:26
+msgid "Row Progress"
+msgstr ""
+
+#: widgets/class-row-progress.php:38
+#: widgets/class-row-progress.php:82
+msgid "Progress"
+msgstr ""
+
+#: widgets/class-row-progress.php:43
+msgid "Follows the Horizontal scroll row in the same top-level section."
+msgstr ""
+
+#: widgets/class-row-progress.php:50
+msgid "Show"
+msgstr ""
+
+#: widgets/class-row-progress.php:54
+msgid "Counter (01 / 06)"
+msgstr ""
+
+#: widgets/class-row-progress.php:55
+msgid "Progress line"
+msgstr ""
+
+#: widgets/class-row-progress.php:62
+msgid "Link text"
+msgstr ""
+
+#: widgets/class-row-progress.php:71
+#: widgets/class-row-progress.php:115
+#: widgets/class-site-navigation.php:130
+#: widgets/class-site-navigation.php:183
+msgid "Link"
+msgstr ""
+
+#: widgets/class-row-progress.php:89
+msgid "Accent"
+msgstr ""
+
+#: widgets/class-row-progress.php:97
+msgid "Track and total"
+msgstr ""
+
+#: widgets/class-row-progress.php:123
+msgid "Line width"
+msgstr ""
+
+#: widgets/class-section-nav.php:26
+msgid "Section Navigation"
+msgstr ""
+
+#: widgets/class-section-nav.php:38
+msgid "Links"
+msgstr ""
+
+#: widgets/class-section-nav.php:42
+msgid "Label"
+msgstr ""
+
+#: widgets/class-section-nav.php:44
+msgid "On this page"
+msgstr ""
+
+#: widgets/class-section-nav.php:53
+#: widgets/class-section-nav.php:70
+msgid "Section"
+msgstr ""
+
+#: widgets/class-section-nav.php:59
+msgid "Section ID"
+msgstr ""
+
+#: widgets/class-section-nav.php:61
+msgid "The CSS ID set on the section (Advanced → CSS ID), without #."
+msgstr ""
+
+#: widgets/class-section-nav.php:78
+msgid "Bar"
+msgstr ""
+
+#: widgets/class-section-nav.php:93
+msgid "Link colour"
+msgstr ""
+
+#: widgets/class-section-nav.php:101
+msgid "Current section colour"
+msgstr ""
+
+#: widgets/class-site-navigation.php:67
+msgid "Site Navigation"
+msgstr ""
+
+#: widgets/class-site-navigation.php:93
+#: widgets/class-site-navigation.php:98
+#: widgets/class-site-navigation.php:194
+msgid "Menu"
+msgstr ""
+
+#. translators: %s: link to the Menus screen.
+#: widgets/class-site-navigation.php:104
+#, php-format
+msgid "Edit items, order and dropdowns in %s."
+msgstr ""
+
+#: widgets/class-site-navigation.php:105
+msgid "Appearance → Menus"
+msgstr ""
+
+#: widgets/class-site-navigation.php:114
+msgid "Create a menu first."
+msgstr ""
+
+#: widgets/class-site-navigation.php:124
+msgid "Page"
+msgstr ""
+
+#: widgets/class-site-navigation.php:139
+msgid "Dropdown item"
+msgstr ""
+
+#: widgets/class-site-navigation.php:141
+msgid "Shows under the nearest item above that is not a dropdown item."
+msgstr ""
+
+#: widgets/class-site-navigation.php:147
+msgid "Fallback links"
+msgstr ""
+
+#: widgets/class-site-navigation.php:151
+msgid "Used when no WordPress menu is selected or the selected menu does not exist on this site (for example straight after a kit import)."
+msgstr ""
+
+#: widgets/class-site-navigation.php:158
+msgid "Accessible name"
+msgstr ""
+
+#: widgets/class-site-navigation.php:160
+msgid "Main"
+msgstr ""
+
+#: widgets/class-site-navigation.php:166
+msgid "Menu button (phones and tablets)"
+msgstr ""
+
+#: widgets/class-site-navigation.php:177
+msgid "Request assessment"
+msgstr ""
+
+#: widgets/class-site-navigation.php:192
+msgid "Burger label"
+msgstr ""
+
+#: widgets/class-site-navigation.php:201
+msgid "Burger label when open"
+msgstr ""
+
+#: widgets/class-site-navigation.php:203
+msgid "Close menu"
+msgstr ""
+
+#: widgets/class-site-navigation.php:212
+msgid "Desktop links"
+msgstr ""
+
+#: widgets/class-site-navigation.php:226
+msgid "Hover colour (scrolled header)"
+msgstr ""
+
+#: widgets/class-site-navigation.php:234
+msgid "Link spacing"
+msgstr ""
+
+#: widgets/class-site-navigation.php:244
+msgid "Dropdown"
+msgstr ""
+
+#: widgets/class-site-navigation.php:286
+msgid "Phone and tablet menu"
+msgstr ""
+
+#: widgets/class-site-navigation.php:309
+msgid "Sub-item text"
+msgstr ""
+
+#: widgets/class-site-navigation.php:317
+msgid "Arrow accent"
+msgstr ""
+
+#: widgets/class-site-navigation.php:332
+msgid "Burger button"
+msgstr ""
