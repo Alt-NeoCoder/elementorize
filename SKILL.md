@@ -18,6 +18,8 @@ native Elementor, package it so anyone can import it, and prove the import works
 single source of truth from the moment it is approved: the build is a conversion, never a redesign.
 
 Read the stage file before starting each stage. `references/setup.md` lists what must be installed first.
+If the user pastes a filled `templates/brief.md`, treat its answers as the gate 1 inputs and ask only about what
+it leaves out that would change the result.
 
 ## The five stages
 
@@ -96,5 +98,5 @@ Between gates, work without asking. Ask a focused question only when the answer 
 | `references/native-widget-map.md` | which native widget or setting reproduces which mockup part |
 | `references/example-brief.md` | a brief to paste into a new conversation |
 | `scripts/` | generic tools: plugin cloning and packaging, CSS bundling, kit finalising, hero grading, QA |
-| `templates/` | kit config and install-guide templates |
+| `templates/` | client brief (`brief.md`), kit config and install-guide templates |
 | `examples/` | the reference project's plugin, prototype-to-Elementor converter and docs, for reuse and study |

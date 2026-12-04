@@ -36,7 +36,12 @@ git clone https://github.com/Alt-NeoCoder/elementorize ~/.claude/skills/elemento
 ```
 
 On Windows the folder is `%USERPROFILE%\.claude\skills\elementorize`. Claude picks the skill up the next time a
-session starts; ask for something like *"design a site from these three references and build it in Elementor"*.
+session starts; ask for something like *"design a site from these three references and build it in Elementor"*,
+or start your message with `/elementorize` to make sure the skill is used.
+
+**Best results:** fill in [`templates/brief.md`](templates/brief.md) and paste it into the session. It covers the
+client, their copy, references and what to take from each, pages, Elementor version and which sites Claude may
+touch, plus short prompts for starting part-way through and how to answer at the gates.
 
 ### Using Codex
 
@@ -61,7 +66,7 @@ clean-install test, and Real-ESRGAN (optional, for hero upscaling).
 SKILL.md              entry point Claude reads first
 references/           one file per stage, plus images, staging, lessons learned and the widget map
 scripts/              build_css, package_plugin, finalize_kit, clone_plugin, hero_grade, local-wp, qa/
-templates/            kit config and installation guide templates
+templates/            client brief, kit config and installation guide templates
 examples/             an anonymised reference build ("Acme"): companion plugin, kit builder, docs
 docs/index.html       the interactive guide
 ```
