@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-owner="Alt-NeoCoder">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -181,7 +181,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
  <div>
   <h2 id="i2">One line.<br>You're in.</h2>
   <div class="term"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ags" role="group" aria-label="Pick your agent"><button type="button" class="ag" aria-pressed="true" data-a="claude">Claude Code</button><button type="button" class="ag" aria-pressed="false" data-a="codex">Codex</button></span></div>
-   <pre><code id="cmd">git clone <span id="url">https://github.com/OWNER/elementorize</span> <span id="dest">~/.claude/skills/elementorize</span></code></pre>
+   <pre><code id="cmd">git clone <span id="url">https://github.com/Alt-NeoCoder/elementorize</span> <span id="dest">~/.claude/skills/elementorize</span></code></pre>
    <div class="row"><button class="btn" id="cp" type="button">Grab the line</button><span class="ok" id="cpok" role="status"></span></div>
    <p class="agn" id="agn" hidden>Codex reads the same SKILL.md. Some versions look in <code>~/.agents/skills/</code> instead, so check yours, then restart Codex and call it with <code>$elementorize</code>.</p>
   </div>
@@ -208,7 +208,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
 </main>
 
 <svg class="tear" data-from="#f4ecd9" data-to="#0d0d0d" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"></svg>
-<footer><div class="wrap"><span>Elementorize is GPL-2.0-or-later. Lenis (MIT) and Host Grotesk (OFL) keep their own licences. Diagram built with three.js. Not affiliated with Elementor Ltd or WordPress. Built loud anyway.</span><a id="repo" href="https://github.com/">View the repository</a></div></footer>
+<footer><div class="wrap"><span>Elementorize is GPL-2.0-or-later. Lenis (MIT) and Host Grotesk (OFL) keep their own licences. Diagram built with three.js. Not affiliated with Elementor Ltd or WordPress. Built loud anyway.</span><a id="repo" href="https://github.com/Alt-NeoCoder/elementorize">View the repository</a></div></footer>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <script type="module">
@@ -253,7 +253,7 @@ const S=[
 const G=[['Direction','Only when the answer would change the result.','End of stage 1','-3deg'],['Homepage mockup','Signed off at desktop, tablet and phone before any other page.','Stage 2','2deg'],['All pages','Liking one section is not approving the pages.','Stage 2','-1.5deg'],['Real site writes','Installs, imports, uploads, edits, settings. Per named site.','Before stage 5','2.5deg'],['Costs + accounts','Paid plans, upgrades, new accounts. Never behind your back.','Anywhere','-2deg']];
 $('stk').innerHTML=G.map((g,i)=>`<li style="--r:${g[3]}"><div class="art"><span>${i+1}</span><img src="assets/gate-${i+1}.webp" alt="" loading="lazy" onerror="this.remove()"></div><b>${esc(g[0])}</b><p>${esc(g[1])}</p><em>${esc(g[2])}</em></li>`).join('');
 
-{const h=location.hostname;const own=h.endsWith('.github.io')?h.split('.')[0]:document.documentElement.dataset.owner;
+{const h=location.hostname;const own=document.documentElement.dataset.owner||(h.endsWith('.github.io')?h.split('.')[0]:'');
  if(own){const u=`https://github.com/${own}/elementorize`;$('url').textContent=u;$('repo').href=u}}
 document.querySelectorAll('.ag').forEach(b=>b.onclick=()=>{const cx=b.dataset.a==='codex';document.querySelectorAll('.ag').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));$('dest').textContent=cx?'~/.codex/skills/elementorize':'~/.claude/skills/elementorize';$('wdest').textContent=$('wdest').dataset[cx?'codex':'claude'];$('agname').textContent=cx?'Codex':'Claude Code';$('agn').hidden=!cx;$('cpok').textContent=''});
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('cpok').textContent='Got it. Paste it in a terminal.'}catch{$('cpok').textContent='Select the line above and copy it.'}};

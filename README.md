@@ -32,7 +32,7 @@ installed or published without your explicit approval.
 Clone the repository into your Claude skills folder:
 
 ```bash
-git clone https://github.com/<owner>/elementorize ~/.claude/skills/elementorize
+git clone https://github.com/Alt-NeoCoder/elementorize ~/.claude/skills/elementorize
 ```
 
 On Windows the folder is `%USERPROFILE%\.claude\skills\elementorize`. Claude picks the skill up the next time a
@@ -43,7 +43,7 @@ session starts; ask for something like *"design a site from these three referenc
 Codex reads the same `SKILL.md` format, so the same repository works. Clone it into your Codex skills folder:
 
 ```bash
-git clone https://github.com/<owner>/elementorize ~/.codex/skills/elementorize
+git clone https://github.com/Alt-NeoCoder/elementorize ~/.codex/skills/elementorize
 ```
 
 Some Codex versions read `~/.agents/skills/` instead (or `.agents/skills/` inside a project); check
