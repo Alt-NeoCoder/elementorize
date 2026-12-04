@@ -31,6 +31,11 @@ user explicitly approves. It then becomes the single source of truth for the bui
 
 ## Motion in the mockup
 
+- **Hero preset first.** Start the homepage hero from `templates/hero-motion.html` and the values in
+  `hero-motion.md` (settle, cursor depth, cursor light, scroll sink, photo parallax) unless the brief says
+  `Hero motion: calm` or `none`. It uses plain JS with the plugin's own `data-hero*` hooks, so stage 3 maps it
+  one to one. Note it in the motion table as "Hero preset, intensity 1" and show it working with a real mouse
+  when presenting the homepage.
 - Prototype motion may use GSAP + ScrollTrigger (`gsap-scrolltrigger` skill) for speed: pinned horizontal rows
   (`pin`, `scrub`, `ease: "none"`, travel measured live, `invalidateOnRefresh`), reveals, parallax, cursor depth
   (`quickTo`), smooth scrolling with Lenis. Decide early whether the shipped plugin may use the same library

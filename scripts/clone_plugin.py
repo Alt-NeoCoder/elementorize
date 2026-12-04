@@ -64,7 +64,8 @@ RX = [
     (re.compile(B + r'ace(?=[_-])'), php.lower()),                     # ace_ options and hooks, ace- handles
     (re.compile(r'(?<![A-Za-z0-9])(--)?aci(?![A-Za-z0-9])'), lambda m: (m.group(1) or '') + f'{css}i'),  # icon class .aci, --aci, aci-arrow
     (re.compile(r'(?<![A-Za-z0-9])ac(?=[-_][a-z])'), css),             # ac-hero, data-ac-reveal, --ac-ink, ac_bd
-    (re.compile(r'(?<![A-Za-z0-9])ac(?=\.(?:min\.)?(?:css|js))'), css),  # ac.js, ac.min.css
+    (re.compile(r'(?<![A-Za-z0-9])ac(?=\.(?:min\.)?(?:css|js)(?![A-Za-z0-9]))'), css),  # ac.js, ac.min.css
+    (re.compile(r'(?<![A-Za-z0-9])ac(?=[A-Z])'), css),                 # camelCase: dataset.acCursor, window.acElements, __acMotion
 ]
 
 
@@ -100,7 +101,7 @@ for root, _, files in os.walk(dst):
     for f in files:
         if f.endswith(TEXT):
             t = open(os.path.join(root, f), encoding='utf-8').read()
-            if re.search(r'Acme|acme|\bACE_', t):
+            if re.search(r'Acme|acme|\bACE_|(?<![A-Za-z0-9])ac[A-Z]', t):
                 left.append(os.path.relpath(os.path.join(root, f), dst))
 if left:
     print('Check these files for leftover names:', ', '.join(left))

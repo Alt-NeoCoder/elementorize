@@ -28,6 +28,7 @@ Avoid: <e.g. dark mode, stock-photo look>
 SCOPE
 Pages: Home, About, Services, Contact
 Must have: <contact form, map, WhatsApp button, two languages>
+Hero motion: preset (default: parallax, cursor depth and light) | calm | none
 Brand assets: <folder with logo, colours, fonts, photos, or "none yet">
 
 SETUP

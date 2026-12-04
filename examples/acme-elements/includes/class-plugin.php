@@ -123,7 +123,7 @@ final class Plugin {
 		wp_register_script( 'ace-front', $url . 'js/ac.js', $deps, $ver, array( 'strategy' => 'defer', 'in_footer' => true ) );
 		wp_add_inline_script(
 			'ace-front',
-			'window.cfElements=' . wp_json_encode(
+			'window.acElements=' . wp_json_encode(
 				array(
 					'smooth' => self::setting( 'ac_smooth_scroll', 'yes' ) === 'yes',
 					'lerp'   => min( 0.2, max( 0.05, (float) $lerp ) ),

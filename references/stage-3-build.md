@@ -61,7 +61,7 @@ Only when native widgets cannot reproduce the behaviour or markup. On the refere
 
 | Widget | Why native was not enough |
 |---|---|
-| Hero Media | art-directed `<picture>` (separate mobile crop), LCP attributes (`fetchpriority`, eager, sync decode), cursor-depth layer |
+| Hero Media | art-directed `<picture>` (separate mobile crop), LCP attributes (`fetchpriority`, eager, sync decode), cursor-depth layer and cursor light (settings map: `hero-motion.md`) |
 | Image List | list rows that swap a shared photo on hover/focus |
 | Process Steps | numbered steps with a line drawn by scroll |
 | Row Progress | counter and progress line tied to a horizontal pinned row |

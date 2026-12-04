@@ -66,6 +66,11 @@ Between gates, work without asking. Ask a focused question only when the answer 
 - **Licences before packaging.** Bundle only what may be redistributed (MIT, OFL, GPL). Never bundle Elementor Pro
   or PRO Elements files, licence keys, credentials or API keys. Check animation libraries' terms (GSAP's licence
   led the reference project to drop it from the plugin; see lessons-learned).
+- **Hero motion by default.** A full-bleed photo hero gets the hero motion preset (`references/hero-motion.md`):
+  photo settles in, photo, copy and details follow the mouse at different depths under a soft light, the hero
+  sinks on scroll, other photos drift (parallax). Build it into the homepage mockup without asking, mouse-only
+  and off for reduced motion; the user approves it at gate 2. Skip or tone it down only when the brief says
+  `Hero motion: calm` or `none`, or the direction is deliberately still.
 - **SVG:** ship sanitised, script-free SVG icons inside the plugin; never enable unrestricted SVG uploads.
 - **Images:** the user may grant standing permission for the image pipeline (generate, upscale, grade, WebP,
   upload with alt text). Record it in memory and stop only for sign-in, quota or cost.
@@ -93,10 +98,11 @@ Between gates, work without asking. Ask a focused question only when the answer 
 | `references/setup.md` | one-time installs: skills, local WordPress, Node and Python tools, upscaler |
 | `references/stage-*.md` | the procedure and checklist for each stage |
 | `references/images.md` | photography: generation, upscaling to 4K, HDR-look grade, WebP, alt text |
+| `references/hero-motion.md` | default hero motion preset: values, safety rules, Elementor mapping, checks |
 | `references/staging-deploy.md` | installing and updating on a real staging site through the browser pane |
 | `references/lessons-learned.md` | Elementor, WordPress and tooling pitfalls with their fixes |
 | `references/native-widget-map.md` | which native widget or setting reproduces which mockup part |
 | `references/example-brief.md` | a brief to paste into a new conversation |
 | `scripts/` | generic tools: plugin cloning and packaging, CSS bundling, kit finalising, hero grading, QA |
-| `templates/` | client brief (`brief.md`), kit config and install-guide templates |
+| `templates/` | client brief (`brief.md`), hero motion demo (`hero-motion.html`), kit config and install-guide templates |
 | `examples/` | the reference project's plugin, prototype-to-Elementor converter and docs, for reuse and study |

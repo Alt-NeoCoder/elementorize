@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero motion preset</title>
+<!--
+  Hero motion preset for stage 2 mockups (see references/hero-motion.md).
+  Plain JS, no libraries. The data-hero* hooks are the ones the companion plugin prints, so the Elementor build maps
+  one to one. Replace the placeholder photo and copy; keep the hooks.
+-->
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:400 18px/1.5 system-ui,sans-serif;color:#0b1b2b;background:#f4f2ee}
+  .hero{position:relative;overflow:hidden;min-height:max(680px,100svh);display:grid;align-items:end;color:#fff;background:#0b1b2b;isolation:isolate}
+  .hero__media{position:absolute;inset:0;z-index:-3}
+  .hero__media img{display:block;width:100%;height:100%;object-fit:cover}
+  .hero__shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,rgba(8,24,52,.75) 0,rgba(8,24,52,.1) 60%),linear-gradient(90deg,rgba(8,24,52,.55) 0,rgba(8,24,52,0) 60%)}
+  .hero__light{position:absolute;left:0;top:0;z-index:-1;width:64vmax;height:64vmax;margin:-32vmax 0 0 -32vmax;pointer-events:none;
+    background:radial-gradient(closest-side,var(--hero-light,rgba(255,255,255,.16)),rgba(255,255,255,.06) 45%,rgba(255,255,255,0));
+    mix-blend-mode:screen;opacity:0;transition:opacity .6s}
+  .hero__light.is-on{opacity:1}
+  .hero__copy{padding:0 max(5vw,20px) clamp(48px,9vh,110px);max-width:900px}
+  .hero__copy h1{margin:0 0 .3em;font-size:clamp(44px,7vw,104px);line-height:.95;letter-spacing:-.02em}
+  .hero__copy p{margin:0 0 1.4em;max-width:36ch;font-size:clamp(18px,1.6vw,22px)}
+  .hero__copy a{display:inline-block;padding:16px 26px;border-radius:999px;background:#fff;color:#0b1b2b;font-weight:600;text-decoration:none}
+  .hero__badge{position:absolute;right:max(5vw,20px);top:22%;padding:14px 18px;border:1px solid rgba(255,255,255,.5);border-radius:14px;backdrop-filter:blur(6px);background:rgba(8,24,52,.6);color:#fff}
+  /* cursor depth: the script sets --hx / --hy; copy moves through its children so the scroll sink can use the copy itself */
+  .is-cursor [data-hero-img],.is-cursor [data-hero-deco]{translate:var(--hx,0) var(--hy,0)}
+  .is-cursor [data-hero-copy]>*{translate:var(--hx,0) var(--hy,0)}
+  .after{padding:120px max(5vw,20px);min-height:120vh}
+</style>
+</head>
+<body>
+<section class="hero" data-hero data-ac-cursor="1">
+  <div class="hero__media" data-hero-media>
+    <img data-hero-img fetchpriority="high" alt="Placeholder photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23365f8c'/%3E%3Cstop offset='1' stop-color='%230b1b2b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='1000' fill='url(%23g)'/%3E%3Ccircle cx='1150' cy='380' r='260' fill='%23a9cbea' opacity='.35'/%3E%3Ccircle cx='420' cy='760' r='340' fill='%235b86b3' opacity='.3'/%3E%3C/svg%3E">
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__light" data-hero-light aria-hidden="true"></div>
+  <div class="hero__copy" data-hero-copy>
+    <h1 data-reveal="hero">Client headline, word for word.</h1>
+    <p data-reveal="hero">One line from the client's own copy that says what they do and for whom.</p>
+    <a data-reveal="hero" href="#next">Primary action</a>
+  </div>
+  <div class="hero__badge" data-hero-deco>Detail layer</div>
+</section>
+<section class="after" id="next"><p>Scroll back up: the copy rises and fades while the photo sinks.</p></section>
+
+<script>
+(() => {
+  const hero = document.querySelector('[data-hero]');
+  if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const $$ = s => [...hero.querySelectorAll(s)];
+  const img = hero.querySelector('[data-hero-img]'), media = hero.querySelector('[data-hero-media]');
+  const light = hero.querySelector('[data-hero-light]'), copy = $$('[data-hero-copy]'), deco = $$('[data-hero-deco]');
+  const ci = Number.isFinite(parseFloat(hero.dataset.acCursor)) ? parseFloat(hero.dataset.acCursor) : 1;
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches && innerWidth >= 768 && ci > 0;
+  const base = mouse ? (ci > 1.2 ? 1.05 : 1.03) : 1;
+
+  /* 1. Settle: photo scales in, copy fades up in order */
+  if (img) {
+    img.style.transform = `scale(${base})`;
+    img.animate([{ transform: `scale(${base + .08})` }, { transform: `scale(${base})` }], { duration: 1800, easing: 'cubic-bezier(.25,.46,.45,.94)' });
+  }
+  $$('[data-reveal="hero"]').forEach((el, i) => el.animate(
+    [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
+    { duration: 700, delay: 150 + i * 100, easing: 'cubic-bezier(.215,.61,.355,1)', fill: 'backwards' }));
+
+  /* 2 + 3. Cursor depth and light (mouse only) */
+  if (mouse && img) {
+    const layers = [[[img], -24, -16, .25], [copy, 12, 8, .22], [deco, 10, 10, .2]]
+      .map(([els, ax, ay, tau]) => ({ els, ax, ay, tau, x: 0, y: 0, tx: 0, ty: 0 }));
+    const lt = { x: 0, y: 0, tx: 0, ty: 0, tau: .28 };
+    let raf = 0, t0 = 0;
+    const ease = (o, dt) => { const a = 1 - Math.exp(-dt / o.tau); o.x += (o.tx - o.x) * a; o.y += (o.ty - o.y) * a; return Math.abs(o.tx - o.x) + Math.abs(o.ty - o.y) > .05; };
+    const step = now => {
+      const dt = Math.min(.1, (now - (t0 || now)) / 1000); t0 = now;
+      let busy = false;
+      layers.forEach(o => { if (ease(o, dt)) busy = true; o.els.forEach(el => { el.style.setProperty('--hx', o.x.toFixed(2) + 'px'); el.style.setProperty('--hy', o.y.toFixed(2) + 'px'); }); });
+      if (light) { if (ease(lt, dt)) busy = true; light.style.translate = `${lt.x.toFixed(1)}px ${lt.y.toFixed(1)}px`; }
+      raf = busy ? requestAnimationFrame(step) : 0; if (!busy) t0 = 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+    hero.classList.add('is-cursor');
+    hero.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = hero.getBoundingClientRect(), nx = ((e.clientX - r.left) / r.width - .5) * ci, ny = ((e.clientY - r.top) / r.height - .5) * ci;
+      layers.forEach(o => { o.tx = nx * o.ax; o.ty = ny * o.ay; });
+      lt.tx = e.clientX - r.left; lt.ty = e.clientY - r.top;
+      kick();
+    }, { passive: true });
+    hero.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse' || !light) return;
+      const r = hero.getBoundingClientRect();
+      lt.x = lt.tx = e.clientX - r.left; lt.y = lt.ty = e.clientY - r.top;
+      light.style.translate = `${lt.x}px ${lt.y}px`; light.classList.add('is-on');
+    });
+    hero.addEventListener('pointerleave', () => { layers.forEach(o => { o.tx = o.ty = 0; }); if (light) light.classList.remove('is-on'); kick(); });
+  }
+
+  /* 4. Scroll sink (desktop full, tablet half, phone none) */
+  const k = innerWidth >= 1024 ? 1 : innerWidth >= 768 ? .5 : 0;
+  if (k) {
+    let queued = false;
+    const sink = () => {
+      queued = false;
+      const r = hero.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / r.height));
+      if (media) media.style.translate = `0 ${(14 * k * p).toFixed(2)}%`;
+      copy.forEach(el => { el.style.translate = `0 ${(-90 * k * p).toFixed(1)}px`; el.style.opacity = 1 - .65 * p; });
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(sink); } }, { passive: true });
+    sink();
+  }
+})();
+</script>
+</body>
+</html>

@@ -14,11 +14,11 @@
    Transforms are split so effects compose: reveals use `transform`, scroll effects use `translate`, CSS hovers use `scale`.
    Content is fully visible without JS, with reduced motion and inside the Elementor editor. */
 (() => {
-  if (window.__cfMotion) return;
-  window.__cfMotion = true;
+  if (window.__acMotion) return;
+  window.__acMotion = true;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const CFG = Object.assign({ smooth: true, lerp: 0.1, blur: true }, window.cfElements || {});
+  const CFG = Object.assign({ smooth: true, lerp: 0.1, blur: true }, window.acElements || {});
   const EDITOR = document.body.classList.contains('elementor-editor-active') || /[?&]elementor-preview=/.test(location.search);
   const num = (el, k, d) => { const v = parseFloat(el.dataset[k]); return Number.isFinite(v) ? v : d; };
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -27,14 +27,14 @@
     'power4.out': 'cubic-bezier(.165,.84,.44,1)', 'expo.out': 'cubic-bezier(.19,1,.22,1)',
     'sine.out': 'cubic-bezier(.39,.575,.565,1)', 'power3.inOut': 'cubic-bezier(.645,.045,.355,1)'
   };
-  const ease = (el, d = 'power3.out') => EASE[el.dataset.cfEase] || EASE[d];
+  const ease = (el, d = 'power3.out') => EASE[el.dataset.acEase] || EASE[d];
   const motionOK = () => !EDITOR && matchMedia('(prefers-reduced-motion: no-preference)').matches && 'animate' in Element.prototype;
 
   /* ---------- Header: transparent at the top, frosted while scrolling, slides away when idle ---------- */
   const hdr = $('[data-hdr]');
   let showHdr = () => {}, armHdr = () => {};
   if (hdr && !EDITOR) {
-    const IDLE = num(hdr, 'cfIdle', 2000), TOP = 8;
+    const IDLE = num(hdr, 'acIdle', 2000), TOP = 8;
     let idle = 0;
     const atTop = () => window.scrollY <= TOP;
     const held = () => hdr.classList.contains('is-menu') || hdr.matches(':hover') || !!hdr.querySelector(':focus-visible');
@@ -54,7 +54,7 @@
     const burger = $('[data-burger]', root), menu = $('[data-ac-menu]', root);
     if (!burger || !menu || burger.dataset.ready) return;
     burger.dataset.ready = '1';
-    const mq = matchMedia(`(max-width: ${parseInt(root.dataset.cfBreakpoint || '1100', 10)}px)`);
+    const mq = matchMedia(`(max-width: ${parseInt(root.dataset.acBreakpoint || '1100', 10)}px)`);
     const host = root.closest('[data-hdr]');
     const label = $('.ac-sr', burger);
     const set = open => {
@@ -65,7 +65,7 @@
       if (host) host.classList.toggle('is-menu', open);
       root.classList.toggle('is-menu', open);
       document.documentElement.style.overflow = open ? 'hidden' : '';
-      if (window.cfLenis) window.cfLenis[open ? 'stop' : 'start']();
+      if (window.acLenis) window.acLenis[open ? 'stop' : 'start']();
       if (open) showHdr(); else armHdr();
     };
     menu.inert = true;
@@ -108,7 +108,7 @@
       items.forEach((l, n) => l.classList.toggle('is-on', n === i));
     };
     items.forEach((l, i) => { l.addEventListener('mouseenter', () => show(i)); l.addEventListener('focusin', () => show(i)); });
-    box.cfShow = show;
+    box.acShow = show;
   };
   const initToc = toc => {
     if (toc.dataset.ready) return;
@@ -144,13 +144,13 @@
     if (b.dataset.ready) return;
     b.dataset.ready = '1';
     if (EDITOR) { b.classList.add('is-on'); return; }
-    const at = num(b, 'cfAfter', 0.9);
+    const at = num(b, 'acAfter', 0.9);
     let on = false, tick = false;
     const check = () => { tick = false; const v = scrollY > innerHeight * at; if (v !== on) { on = v; b.classList.toggle('is-on', v); } };
     addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true });
     check();
     b.addEventListener('click', () => {
-      if (window.cfLenis) window.cfLenis.scrollTo(0); else scrollTo({ top: 0, behavior: motionOK() ? 'smooth' : 'auto' });
+      if (window.acLenis) window.acLenis.scrollTo(0); else scrollTo({ top: 0, behavior: motionOK() ? 'smooth' : 'auto' });
       const main = $('main') || document.getElementById('content') || document.body;
       if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
       main.focus({ preventScroll: true });
@@ -209,11 +209,11 @@
   let lenis = null;
   if (CFG.smooth && window.Lenis) {
     const on = () => {
-      lenis = window.cfLenis = new Lenis({ lerp: CFG.lerp, smoothWheel: true, wheelMultiplier: 1, syncTouch: false,
+      lenis = window.acLenis = new Lenis({ lerp: CFG.lerp, smoothWheel: true, wheelMultiplier: 1, syncTouch: false,
         allowNestedScroll: true, stopInertiaOnNavigate: true, autoRaf: true });
       lenis.on('scroll', l => onScroll(l.animatedScroll));
     };
-    const off = () => { if (lenis) { lenis.destroy(); lenis = window.cfLenis = null; } };
+    const off = () => { if (lenis) { lenis.destroy(); lenis = window.acLenis = null; } };
     /* Same-page anchors glide; the hash lands in history and focus moves like a native jump */
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href*="#"]');
@@ -307,7 +307,7 @@
         sec.style.setProperty('--ac-travel', travel() + 'px');
       };
       size();
-      const scrub = num(rail, 'cfScrub', .8);
+      const scrub = num(rail, 'acScrub', .8);
       const row = { s: 0, e: 0 };
       track(rail, {
         trigger: sec, scrub: mobile ? Math.min(scrub, .4) : scrub,
@@ -350,14 +350,14 @@
 
     /* 2. Hero: photo settles in, cursor depth, sinks and fades on scroll */
     const hero = $('[data-hero]'), hImg = hero && $('[data-hero-img]', hero);
-    const ci = hero ? num(hero, 'cfCursor', 1) : 0;
+    const ci = hero ? num(hero, 'acCursor', 1) : 0;
     const cursor = !mobile && mouse && hImg && ci > 0;
     const base = cursor ? 1.03 : 1;
     if (hImg) {
       style(hImg, { transform: `scale(${base})` });
       if (!build.done) hImg.animate([{ transform: `scale(${base + .08})` }, { transform: `scale(${base})` }], { duration: 1800, easing: EASE['power2.out'] });
-      $$('[data-reveal="hero"]').forEach((el, i) => { if (!build.done) el.animate([{ opacity: 0, transform: `translateY(${num(el, 'cfDist', 24)}px)` }, { opacity: 1, transform: 'none' }],
-        { duration: num(el, 'cfDur', .7) * 1000, delay: num(el, 'cfDelay', .15 + i * .1) * 1000, easing: ease(el), fill: 'backwards' }); });
+      $$('[data-reveal="hero"]').forEach((el, i) => { if (!build.done) el.animate([{ opacity: 0, transform: `translateY(${num(el, 'acDist', 24)}px)` }, { opacity: 1, transform: 'none' }],
+        { duration: num(el, 'acDur', .7) * 1000, delay: num(el, 'acDelay', .15 + i * .1) * 1000, easing: ease(el), fill: 'backwards' }); });
     }
     if (cursor) {
       const copy = $$('[data-hero-copy]', hero), deco = $$('[data-hero-deco]', hero), light = $('[data-hero-light]', hero);
@@ -423,7 +423,7 @@
         set: q => { img.style.translate = `0 ${(-px * k + 2 * px * k * q).toFixed(2)}%`; } });
     });
     if (k) $$('[data-ind][data-ind-scroll]').forEach(box => $$('[data-ind-item]', box).forEach((l, i) => {
-      track(l, { start: 'top 55%', end: 'bottom 55%', set: p => { if (p > 0 && p < 1 && box.cfShow) box.cfShow(i); } });
+      track(l, { start: 'top 55%', end: 'bottom 55%', set: p => { if (p > 0 && p < 1 && box.acShow) box.acShow(i); } });
     }));
     if (k) $$('[data-steps]').forEach(list => {
       const line = $('[data-steps-line]', list);
@@ -434,7 +434,7 @@
       const [bd = 4, bt = 2.5, bm = 1.5] = el.dataset.blur.split(',').map(Number);
       const B = desktop ? bd : tablet ? bt : (navigator.hardwareConcurrency || 8) > 4 ? bm : 0;
       if (!B) return;
-      track(el, { start: el.dataset.cfBlurStart || 'center 35%', end: 'bottom top', scrub: .6, set: p => {
+      track(el, { start: el.dataset.acBlurStart || 'center 35%', end: 'bottom top', scrub: .6, set: p => {
         if (p <= 0) { el.style.filter = ''; el.style.opacity = ''; el.style.scale = ''; return; } // fully sharp: drop the filter layer
         el.style.filter = `blur(${(B * p).toFixed(2)}px)`; el.style.opacity = 1 - .1 * p; el.style.scale = 1 - .01 * p;
       } });
@@ -452,15 +452,15 @@
     if (!motionOK() || !('IntersectionObserver' in window)) return;
     const k = innerWidth >= 1024 ? 1 : innerWidth >= 768 ? .5 : 0;
     const play = (el, i) => {
-      const type = el.dataset.reveal, delay = (num(el, 'cfDelay', 0) + i * .1) * 1000;
-      if (type === 'heading') el.animate([{ clipPath: 'inset(0 0 100% 0)', transform: `translateY(${num(el, 'cfDist', 28)}px)` }, { clipPath: 'inset(0 0 0% 0)', transform: 'none' }],
-        { duration: num(el, 'cfDur', .8) * 1000, delay, easing: ease(el), fill: 'backwards' });
+      const type = el.dataset.reveal, delay = (num(el, 'acDelay', 0) + i * .1) * 1000;
+      if (type === 'heading') el.animate([{ clipPath: 'inset(0 0 100% 0)', transform: `translateY(${num(el, 'acDist', 28)}px)` }, { clipPath: 'inset(0 0 0% 0)', transform: 'none' }],
+        { duration: num(el, 'acDur', .8) * 1000, delay, easing: ease(el), fill: 'backwards' });
       else if (type === 'image') {
-        el.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)' }], { duration: num(el, 'cfDur', 1) * 1000, delay, easing: EASE['power3.inOut'], fill: 'backwards' });
+        el.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)' }], { duration: num(el, 'acDur', 1) * 1000, delay, easing: EASE['power3.inOut'], fill: 'backwards' });
         const img = $('img', el), end = k && el.hasAttribute('data-parallax') ? 1.14 : 1;
-        if (img) img.animate([{ transform: `scale(${k ? 1.3 : 1.15})` }, { transform: `scale(${end})` }], { duration: num(el, 'cfDur', 1) * 1400, delay, easing: EASE['power2.out'], fill: 'backwards' });
-      } else el.animate([{ opacity: 0, transform: `translateY(${num(el, 'cfDist', 24)}px)` }, { opacity: 1, transform: 'none' }],
-        { duration: num(el, 'cfDur', .7) * 1000, delay, easing: ease(el), fill: 'backwards' });
+        if (img) img.animate([{ transform: `scale(${k ? 1.3 : 1.15})` }, { transform: `scale(${end})` }], { duration: num(el, 'acDur', 1) * 1400, delay, easing: EASE['power2.out'], fill: 'backwards' });
+      } else el.animate([{ opacity: 0, transform: `translateY(${num(el, 'acDist', 24)}px)` }, { opacity: 1, transform: 'none' }],
+        { duration: num(el, 'acDur', .7) * 1000, delay, easing: ease(el), fill: 'backwards' });
     };
     const groups = new Map();
     const io = new IntersectionObserver(entries => {
